@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-wide">
+
+{% if is_logged_in %}
+  <div style="text-align:center;padding:2rem 0 1.2rem;animation:riseIn .45s both">
+    <div style="font-size:2.4rem;margin-bottom:.5rem">👋</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--teal-dark)">
+      <span data-i18n="welcome_back">Welcome back,</span> {{ user_profile.name if user_profile else '' }}
+    </h1>
+    <p style="color:var(--muted);margin-top:.4rem;font-size:.88rem" data-i18n="dashboard_subtitle">Your health at a glance</p>
+  </div>
+
+  {% if last_result %}
+  <div class="card" style="animation-delay:.05s;max-width:700px;margin:0 auto 1.2rem;
+       background:linear-gradient(135deg,#ebfafa,#f0f9ff);border:1.5px solid var(--teal-light)">
+    <div style="font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--teal-dark);margin-bottom:.6rem" data-i18n="latest_assessment">Latest Assessment</div>
+    <div style="display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap">
+      <div style="text-align:center">
+        {% if last_result.score is not none %}
+        <div style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;
+             color:{{ '#16a34a' if last_result.color=='green' else ('#d97706' if last_result.color=='orange' else '#dc2626') }}">
+          {{ last_result.score }}<span style="font-size:1.2rem;color:var(--muted)">/10</span>
+        </div>
+        {% else %}
+        <div style="font-size:2rem">⚠️</div>
+        {% endif %}
+        <div style="font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase" data-i18n="score_label">Score</div>
+      </div>
+      <div style="flex:1;min-width:160px">
+        <div style="font-weight:700;font-size:1.05rem;color:var(--slate)">{{ last_result.category }}</div>
+        <div style="font-size:.77rem;color:var(--muted);margin-top:3px">
+          <span data-i18n="{{ 'risk_assessment_type' if last_result.type=='risk_assessment' else 'control_assessment_type' }}">{{ 'Risk Assessment' if last_result.type=='risk_assessment' else 'Control Assessment' }}</span>
+          · {{ last_result.timestamp[:10] if last_result.timestamp else '' }}
+        </div>
+        {% if last_result.diet_advice %}
+        <div style="font-size:.78rem;color:var(--slate);margin-top:.5rem;line-height:1.45">{{ last_result.diet_advice[:120] }}{% if last_result.diet_advice|length > 120 %}…{% endif %}</div>
+        {% endif %}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <a href="/download-report" class="btn btn-ghost" style="font-size:.76rem;padding:7px 14px" data-i18n="report_btn">📄 Report</a>
+        <a href="/streak" class="btn btn-amber" style="font-size:.76rem;padding:7px 14px" data-i18n="streak_btn">🔥 Streak</a>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="card" style="animation-delay:.05s;max-width:700px;margin:0 auto 1.2rem;text-align:center;padding:1.4rem">
+    <div style="font-size:1.6rem;margin-bottom:.4rem">📊</div>
+    <div style="font-size:.88rem;color:var(--muted)" data-i18n="no_assessment_yet">No assessment yet — complete one below to see your summary.</div>
+  </div>
+  {% endif %}
+
+  <div style="max-width:700px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1.2rem">
+    <div class="card" style="animation-delay:.1s;padding:1.4rem;text-align:center">
+      <div style="font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.5rem" data-i18n="current_streak">Current Streak</div>
+      <div style="font-size:2.8rem;font-weight:900;font-family:'Playfair Display',serif;color:var(--teal-dark)">
+        {{ streak_data.current if streak_data else 0 }} <span style="font-size:1.6rem">🔥</span>
+      </div>
+      <div style="font-size:.76rem;color:var(--muted);margin:.3rem 0">
+        <span data-i18n="best_label">Best:</span> {{ streak_data.best if streak_data else 0 }} <span data-i18n="days_label">days</span>
+      </div>
+      {% if already_checked %}
+      <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:7px;font-size:.74rem;color:#166534;font-weight:700" data-i18n="today_done_badge">✅ Today done!</div>
+      {% else %}
+      <a href="/streak" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:.5rem;font-size:.78rem;padding:9px" data-i18n="checkin_btn">Check In Today →</a>
+      {% endif %}
+    </div>
+    <div class="card" style="animation-delay:.12s;padding:1.4rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.7rem">
+        <div style="font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)" data-i18n="active_challenges">Active Challenges</div>
+        <a href="/challenges" style="font-size:.72rem;font-weight:700;color:var(--teal);text-decoration:none" data-i18n="view_all_link">View All →</a>
+      </div>
+      {% if active_challenges %}
+        {% for ch in active_challenges[:2] %}
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <span style="font-size:1.3rem">{{ ch.icon }}</span>
+          <div style="flex:1">
+            <div style="font-size:.76rem;font-weight:700;color:var(--slate)">{{ ch.name[:28] }}{% if ch.name|length>28 %}…{% endif %}</div>
+            <div class="progress-bar" style="margin-top:4px"><div class="progress-fill" style="width:{{ (ch.progress/ch.days*100)|int }}%"></div></div>
+            <div style="font-size:.65rem;color:var(--muted);margin-top:2px"><span data-i18n="day_of_label">Day</span> {{ ch.progress }}/<span>{{ ch.days }}</span></div>
+          </div>
+        </div>
+        {% endfor %}
+      {% else %}
+      <div style="font-size:.8rem;color:var(--muted);text-align:center;padding:.6rem 0">
+        <span data-i18n="no_active_challenges">No active challenges.</span><br>
+        <a href="/challenges" style="color:var(--teal);font-weight:700" data-i18n="join_one">Join one →</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card" style="animation-delay:.15s;max-width:700px;margin:0 auto">
+    <div style="font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.8rem" data-i18n="new_assessment">🩺 New Assessment</div>
+    <form action="/start" method="POST">
+      <div class="form-group">
+        <label class="field-label" data-i18n="role_label">I am using DiaRisk Monitor as</label>
+        <div class="radio-stack">
+          <label class="radio-card">
+            <input type="radio" name="role" value="Patient" required>
+            <div class="radio-dot"></div>
+            <div><div class="radio-label" data-i18n="role_patient_label">👤 Patient</div><div class="radio-sub" data-i18n="role_patient_sub">Assessing my own risk or control</div></div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="role" value="Guardian / Caregiver" required>
+            <div class="radio-dot"></div>
+            <div><div class="radio-label" data-i18n="role_caregiver_label">🧑‍⚕️ Guardian / Caregiver</div><div class="radio-sub" data-i18n="role_caregiver_sub">Assessing on behalf of someone else</div></div>
+          </label>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1rem">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div style="font-size:.78rem;font-weight:700;color:#166534" data-i18n="using_saved_profile">✅ Using your saved profile</div>
+          <button type="button" onclick="toggleProfileEdit()" id="editBtn"
+            style="font-size:.72rem;font-weight:700;color:var(--teal);background:none;border:none;cursor:pointer;text-decoration:underline" data-i18n="edit_label">Edit</button>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:.82rem;color:var(--slate);margin-top:.4rem">
+          <span>👤 <b>{{ user_profile.name if user_profile else '' }}</b></span>
+          <span>🎂 <span data-i18n="age_label">Age (years)</span>: <b id="dispAge">{{ user_profile.age if user_profile and user_profile.age else '—' }}</b></span>
+          <span>⚖️ <b id="dispWeight">{{ user_profile.weight if user_profile and user_profile.weight else '—' }}</b> kg</span>
+        </div>
+      </div>
+      <input type="hidden" name="name"   value="{{ user_profile.name if user_profile else '' }}">
+      <input type="hidden" name="age"    id="hidAge"    value="{{ user_profile.age if user_profile and user_profile.age else '' }}">
+      <input type="hidden" name="weight" id="hidWeight" value="{{ user_profile.weight if user_profile and user_profile.weight else '' }}">
+      <input type="hidden" name="height" id="hidHeight" value="{{ user_profile.height if user_profile and user_profile.height else '' }}">
+
+      <div id="profileEditFields" style="display:none;margin-bottom:1rem">
+        <div class="input-row-3">
+          <div class="form-group">
+            <label class="field-label" data-i18n="age_label">Age (years)</label>
+            <input type="number" placeholder="e.g. 42" min="1" max="120"
+              value="{{ user_profile.age if user_profile and user_profile.age else '' }}"
+              oninput="document.getElementById('hidAge').value=this.value;document.getElementById('dispAge').textContent=this.value||'—'">
+          </div>
+          <div class="form-group">
+            <label class="field-label" data-i18n="weight_label">Weight (kg)</label>
+            <input type="number" placeholder="e.g. 72" min="1" max="300" step="0.1"
+              value="{{ user_profile.weight if user_profile and user_profile.weight else '' }}"
+              oninput="document.getElementById('hidWeight').value=this.value;document.getElementById('dispWeight').textContent=this.value||'—'">
+          </div>
+          <div class="form-group">
+            <label class="field-label" data-i18n="height_label">Height (cm)</label>
+            <input type="number" placeholder="e.g. 168" min="50" max="250"
+              value="{{ user_profile.height if user_profile and user_profile.height else '' }}"
+              oninput="document.getElementById('hidHeight').value=this.value">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" data-i18n="diagnosed_label">Has the patient been formally diagnosed with diabetes?</label>
+        <div class="radio-stack">
+          <label class="radio-card">
+            <input type="radio" name="diagnosed" value="no" required>
+            <div class="radio-dot"></div>
+            <div><div class="radio-label" data-i18n="no_diagnosed_label">❌ No — Check my diabetes risk</div><div class="radio-sub" data-i18n="no_diagnosed_sub">Pre-diagnostic risk awareness + AI early estimation</div></div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="diagnosed" value="yes" required>
+            <div class="radio-dot"></div>
+            <div><div class="radio-label" data-i18n="yes_diagnosed_label">✅ Yes — Assess my diabetes control</div><div class="radio-sub" data-i18n="yes_diagnosed_sub">Monitoring + graphical visualization + habit streak</div></div>
+          </label>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary" style="font-size:.95rem;padding:13px 30px" data-i18n="begin_assessment">Begin Assessment →</button>
+      </div>
+    </form>
+  </div>
+
+{% else %}
+  <!-- GUEST LANDING -->
+  <div style="text-align:center;padding:2.8rem 0 2rem;animation:riseIn .5s both">
+    <div style="font-size:3.8rem;margin-bottom:.8rem">🩺</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:3rem;color:var(--teal-dark);letter-spacing:-.02em;line-height:1.1">
+      Dia<span style="color:var(--teal)">Risk</span> Monitor
+    </h1>
+    <p style="color:var(--muted);margin-top:.9rem;font-size:.96rem;max-width:430px;margin-left:auto;margin-right:auto;line-height:1.75" data-i18n="guest_hero_sub">
+      Understand your diabetes risk or track your management — powered by clinical indicators, for educational awareness only.
+    </p>
+  </div>
+
+  <div class="card" style="animation-delay:.1s;max-width:700px;margin:0 auto">
+    <form action="/start" method="POST">
+      <div class="form-group">
+        <label class="field-label" data-i18n="role_label">I am using DiaRisk Monitor as</label>
+        <div class="radio-stack">
+          <label class="radio-card"><input type="radio" name="role" value="Patient" required><div class="radio-dot"></div><div><div class="radio-label" data-i18n="role_patient_label">👤 Patient</div><div class="radio-sub" data-i18n="role_patient_sub">Assessing my own risk or control</div></div></label>
+          <label class="radio-card"><input type="radio" name="role" value="Guardian / Caregiver" required><div class="radio-dot"></div><div><div class="radio-label" data-i18n="role_caregiver_label">🧑‍⚕️ Guardian / Caregiver</div><div class="radio-sub" data-i18n="role_caregiver_sub">Assessing on behalf of someone else</div></div></label>
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="form-group">
+        <label class="field-label" data-i18n="patient_name_label">Patient Name</label>
+        <input type="text" name="name" placeholder="Full name" required data-i18n-placeholder="full_name_placeholder">
+      </div>
+      <div class="input-row-3">
+        <div class="form-group">
+          <label class="field-label" data-i18n="age_label">Age (years)</label>
+          <input type="number" name="age" placeholder="e.g. 42" min="1" max="120" required>
+        </div>
+        <div class="form-group">
+          <label class="field-label" data-i18n="weight_label">Weight (kg)</label>
+          <input type="number" name="weight" placeholder="e.g. 72" min="1" max="300" step="0.1" required>
+        </div>
+        <div class="form-group">
+          <label class="field-label">
+            <span data-i18n="height_label">Height (cm)</span> <span style="font-weight:400;color:var(--muted)" data-i18n="height_optional">optional</span>
+          </label>
+          <input type="number" name="height" placeholder="e.g. 168" min="50" max="250">
+        </div>
+      </div>
+      <hr class="divider">
+      <div class="form-group">
+        <label class="field-label" data-i18n="diagnosed_label_guest">Has the patient been formally diagnosed with diabetes by a medical professional?</label>
+        <div class="radio-stack">
+          <label class="radio-card"><input type="radio" name="diagnosed" value="no" required><div class="radio-dot"></div><div><div class="radio-label" data-i18n="no_diagnosed_label">❌ No — Check my diabetes risk</div><div class="radio-sub" data-i18n="no_diagnosed_sub">Pre-diagnostic risk awareness + AI early estimation</div></div></label>
+          <label class="radio-card"><input type="radio" name="diagnosed" value="yes" required><div class="radio-dot"></div><div><div class="radio-label" data-i18n="yes_diagnosed_label">✅ Yes — Assess my diabetes control</div><div class="radio-sub" data-i18n="yes_diagnosed_sub">Monitoring + graphical visualization + habit streak</div></div></label>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary" style="font-size:.95rem;padding:13px 30px" data-i18n="begin_assessment">Begin Assessment →</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="feature-strip" style="max-width:700px;margin:1.8rem auto 0">
+    <div class="feature-tile"><div class="ico">📊</div><div class="ttl" data-i18n="feat_graphs_title">Visual Data Graphs</div><div class="dsc" data-i18n="feat_graphs_desc">Charts for glucose, vitals &amp; symptom trends</div></div>
+    <div class="feature-tile"><div class="ico">🔥</div><div class="ttl" data-i18n="feat_streak_title">Streak &amp; Challenges</div><div class="dsc" data-i18n="feat_streak_desc">Daily habits &amp; optional health challenges</div></div>
+    <div class="feature-tile"><div class="ico">🤖</div><div class="ttl" data-i18n="feat_ai_title">AI Early Estimation</div><div class="dsc" data-i18n="feat_ai_desc">Pre-lab awareness estimate from lifestyle data</div></div>
+    <div class="feature-tile"><div class="ico">🎯</div><div class="ttl" data-i18n="feat_actions_title">Micro-Actions</div><div class="dsc" data-i18n="feat_actions_desc">Personalized small steps based on your results</div></div>
+    <div class="feature-tile"><div class="ico">📄</div><div class="ttl" data-i18n="feat_report_title">Downloadable Report</div><div class="dsc" data-i18n="feat_report_desc">Take a summary to your next appointment</div></div>
+    <div class="feature-tile"><div class="ico">🌐</div><div class="ttl" data-i18n="feat_lang_title">3-Language Support</div><div class="dsc" data-i18n="feat_lang_desc">English, Hindi, and Kannada UI</div></div>
+  </div>
+{% endif %}
+
+  <div class="disclaimer-box" style="max-width:700px;margin:1.2rem auto 0">
+    <strong data-i18n="important_label">⚠ Important:</strong> <span data-i18n="landing_disclaimer">DiaRisk Monitor is NOT a medical device. It does not diagnose or prescribe. All results are for educational awareness and habit motivation only. Always consult a qualified healthcare professional for medical advice.</span>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+function toggleProfileEdit(){
+  var f = document.getElementById('profileEditFields');
+  var b = document.getElementById('editBtn');
+  var showing = f.style.display === 'block';
+  f.style.display = showing ? 'none' : 'block';
+  // Use translated text from lang.json if available
+  var editKey = showing ? 'edit_label' : 'hide_label';
+  var translated = (window.t && window.t(editKey)) || (showing ? 'Edit' : 'Hide');
+  b.textContent = translated;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+<div class="card" style="margin-top:1.5rem">
+  <div style="margin-bottom:1.5rem">
+    <div style="font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:4px" data-i18n="gamification_sub">Gamification Module · Completely Optional</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--slate)" data-i18n="challenges_title">🎮 Health Challenges</h2>
+    <p style="font-size:.83rem;color:var(--muted);margin-top:.3rem" data-i18n="challenges_sub">Choose a challenge that fits your goal · No penalties · Progress at your own pace</p>
+  </div>
+
+  <div style="font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--slate);margin-bottom:.9rem" data-i18n="available_challenges">Available Challenges</div>
+
+  {% set active_ids = active_challenges | map(attribute='id') | list %}
+
+  <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:1.6rem">
+
+    <!-- Sugar Reset -->
+    <div class="challenge-card {% if 'sugar_reset' in active_ids %}active-ch{% endif %}">
+      <div class="ch-ico">🍬</div>
+      <div class="ch-info">
+        <div class="ch-name" data-i18n="ch_sugar_name">7-Day Sugar Reset Challenge</div>
+        <div class="ch-desc" data-i18n="ch_sugar_desc">Avoid added sugars for 7 days. Helps stabilize glucose and reduce cravings.</div>
+        <div class="ch-days" data-i18n="ch_sugar_days">🗓 7 days · Difficulty: Medium</div>
+      </div>
+      {% if 'sugar_reset' in active_ids %}
+        <div style="font-size:.76rem;font-weight:700;color:var(--teal);white-space:nowrap" data-i18n="ch_active_badge">✅ Active</div>
+      {% else %}
+        <form action="/challenges/join" method="POST" style="flex-shrink:0">
+          <input type="hidden" name="challenge_id" value="sugar_reset">
+          <button type="submit" class="btn btn-primary" style="font-size:.78rem;padding:8px 16px" data-i18n="join_btn">Join →</button>
+        </form>
+      {% endif %}
+    </div>
+
+    <!-- Steps 10K -->
+    <div class="challenge-card {% if 'steps_10k' in active_ids %}active-ch{% endif %}">
+      <div class="ch-ico">👟</div>
+      <div class="ch-info">
+        <div class="ch-name" data-i18n="ch_steps_name">10K Steps for Stable Glucose</div>
+        <div class="ch-desc" data-i18n="ch_steps_desc">Walk 10,000 steps daily for 5 days. Exercise helps insulin sensitivity.</div>
+        <div class="ch-days" data-i18n="ch_steps_days">🗓 5 days · Difficulty: Moderate</div>
+      </div>
+      {% if 'steps_10k' in active_ids %}
+        <div style="font-size:.76rem;font-weight:700;color:var(--teal);white-space:nowrap" data-i18n="ch_active_badge">✅ Active</div>
+      {% else %}
+        <form action="/challenges/join" method="POST" style="flex-shrink:0">
+          <input type="hidden" name="challenge_id" value="steps_10k">
+          <button type="submit" class="btn btn-primary" style="font-size:.78rem;padding:8px 16px" data-i18n="join_btn">Join →</button>
+        </form>
+      {% endif %}
+    </div>
+
+    <!-- Sleep Fix -->
+    <div class="challenge-card {% if 'sleep_fix' in active_ids %}active-ch{% endif %}">
+      <div class="ch-ico">😴</div>
+      <div class="ch-info">
+        <div class="ch-name" data-i18n="ch_sleep_name">5-Day Sleep Fix Challenge</div>
+        <div class="ch-desc" data-i18n="ch_sleep_desc">Sleep 7–8 hours for 5 consecutive days. Quality sleep supports glucose regulation.</div>
+        <div class="ch-days" data-i18n="ch_sleep_days">🗓 5 days · Difficulty: Easy</div>
+      </div>
+      {% if 'sleep_fix' in active_ids %}
+        <div style="font-size:.76rem;font-weight:700;color:var(--teal);white-space:nowrap" data-i18n="ch_active_badge">✅ Active</div>
+      {% else %}
+        <form action="/challenges/join" method="POST" style="flex-shrink:0">
+          <input type="hidden" name="challenge_id" value="sleep_fix">
+          <button type="submit" class="btn btn-primary" style="font-size:.78rem;padding:8px 16px" data-i18n="join_btn">Join →</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if active_challenges %}
+  <hr class="divider">
+  <div style="font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--slate);margin-bottom:.9rem" data-i18n="your_active_challenges">Your Active Challenges</div>
+  {% for ch in active_challenges %}
+  <div id="ch_card_{{ ch.id }}" style="background:#f0f9ff;border:1.5px solid #94d2bd;border-radius:12px;padding:1rem 1.2rem;margin-bottom:12px">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:.6rem">
+      <span style="font-size:1.5rem">{{ ch.icon }}</span>
+      <div>
+        <div style="font-weight:700;font-size:.88rem;color:var(--slate)">{{ ch.name }}</div>
+        <div style="font-size:.72rem;color:var(--muted)"><span data-i18n="started_label">Started:</span> {{ ch.start_date }}</div>
+      </div>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="ch_fill_{{ ch.id }}" style="width:{{ (ch.progress / ch.days * 100)|int }}%"></div></div>
+    <div style="display:flex;justify-content:space-between;margin-top:.4rem;margin-bottom:.8rem">
+      <span id="ch_day_{{ ch.id }}" style="font-size:.72rem;font-weight:700;color:var(--teal)">
+        <span data-i18n="day_of_label">Day</span> {{ ch.progress }} <span data-i18n="of_label">of</span> {{ ch.days }}
+      </span>
+      <span id="ch_pct_{{ ch.id }}" style="font-size:.72rem;color:var(--muted)">{{ (ch.progress / ch.days * 100)|int }}<span data-i18n="pct_complete">% complete</span></span>
+    </div>
+
+    {% set today_done = (ch.last_completed_date is defined and ch.last_completed_date == today) %}
+    <div id="ch_action_{{ ch.id }}">
+      {% if ch.progress >= ch.days %}
+        <div style="text-align:center;background:#f0fdf4;border:1px solid #86efac;border-radius:9px;padding:10px;font-size:.82rem;font-weight:700;color:#166534" data-i18n="ch_complete_badge">
+          🏆 Challenge Complete! Well done!
+        </div>
+      {% elif today_done %}
+        <div style="text-align:center;background:#f0fdf4;border:1px solid #86efac;border-radius:9px;padding:10px;font-size:.82rem;font-weight:700;color:#166534" data-i18n="today_goal_done">
+          ✅ Today's goal marked! Come back tomorrow.
+        </div>
+      {% else %}
+        <button onclick="completeDay('{{ ch.id }}')" class="btn btn-primary" style="width:100%;justify-content:center;font-size:.85rem;padding:11px" data-i18n="mark_complete_btn">
+          ✔ I completed today's goal
+        </button>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  <div class="disclaimer-box">
+    <strong data-i18n="ch_note_label">ℹ️ Note:</strong> <span data-i18n="ch_note">These challenges are completely optional motivational tools. They are not medical prescriptions. Progress at your own pace and celebrate small wins.</span>
+  </div>
+
+  <div class="btn-row spaced">
+    <a href="/" class="btn btn-ghost" data-i18n="home">↩ Home</a>
+    <a href="/streak" class="btn btn-amber" data-i18n="streak_title">🔥 Streak Dashboard</a>
+  </div>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+var _today = "{{ today }}";
+
+function completeDay(challengeId) {
+  var btn = event.target;
+  btn.disabled = true;
+  btn.textContent = '⏳ Saving…';
+
+  fetch('/challenges/complete-day', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({challenge_id: challengeId})
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.status === 'ok') {
+      document.getElementById('ch_fill_' + challengeId).style.width = data.pct + '%';
+
+      var dayEl = document.getElementById('ch_day_'  + challengeId);
+      var ofTxt = (window.t && window.t('of_label')) || 'of';
+      var dayTxt = (window.t && window.t('day_of_label')) || 'Day';
+      dayEl.innerHTML = dayTxt + ' ' + data.progress + ' ' + ofTxt + ' ' + data.days;
+
+      var pctEl = document.getElementById('ch_pct_' + challengeId);
+      var pctTxt = (window.t && window.t('pct_complete')) || '% complete';
+      pctEl.innerHTML = data.pct + pctTxt;
+
+      var actionEl = document.getElementById('ch_action_' + challengeId);
+      var completeTxt = (window.t && window.t('ch_complete_badge')) || '🏆 Challenge Complete! Well done!';
+      var todayTxt = (window.t && window.t('today_goal_done')) || "✅ Today's goal marked! Come back tomorrow.";
+      if (data.progress >= data.days) {
+        actionEl.innerHTML = '<div style="text-align:center;background:#f0fdf4;border:1px solid #86efac;border-radius:9px;padding:10px;font-size:.82rem;font-weight:700;color:#166534">' + completeTxt + '</div>';
+      } else {
+        var streakMsg = data.streak ? ' 🔥 ' + data.streak + '-day streak!' : '';
+        actionEl.innerHTML = '<div style="text-align:center;background:#f0fdf4;border:1px solid #86efac;border-radius:9px;padding:10px;font-size:.82rem;font-weight:700;color:#166534">' + todayTxt + streakMsg + '</div>';
+      }
+    } else if (data.status === 'already_done') {
+      var actionEl = document.getElementById('ch_action_' + challengeId);
+      actionEl.innerHTML = '<div style="text-align:center;background:#f0fdf4;border:1px solid #86efac;border-radius:9px;padding:10px;font-size:.82rem;font-weight:700;color:#166534">✅ Already marked for today!</div>';
+    }
+  })
+  .catch(() => {
+    btn.disabled = false;
+    var btnTxt = (window.t && window.t('mark_complete_btn')) || '✔ I completed today\'s goal';
+    btn.textContent = btnTxt;
+  });
+}
+</script>
+{% endblock %}

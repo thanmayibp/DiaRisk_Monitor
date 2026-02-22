@@ -1,0 +1,411 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container" style="max-width:760px">
+
+  {% if not is_logged_in %}
+  <div style="background:linear-gradient(135deg,#fefce8,#fef9c3);border:1.5px solid #fde047;border-radius:12px;
+              padding:.8rem 1.1rem;margin:1rem 0 .8rem;display:flex;align-items:center;
+              justify-content:space-between;flex-wrap:wrap;gap:8px">
+    <div style="font-size:.82rem;color:#854d0e;font-weight:600" data-i18n="guest_streak_notice">
+      💡 Your streak is saved in this browser. Login to keep it permanently across devices.
+    </div>
+    <div style="display:flex;gap:6px;flex-shrink:0">
+      <a href="/login"  class="btn btn-ghost"   style="padding:4px 14px;font-size:.76rem" data-i18n="nav_login">Login</a>
+      <a href="/signup" class="btn btn-primary" style="padding:4px 14px;font-size:.76rem" data-i18n="nav_signup">Sign Up</a>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- ── HEADER ────────────────────────────────────────────────────── -->
+  <div style="text-align:center;padding:1.4rem 0 .8rem">
+    <div style="font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px"
+         data-i18n="habit_dashboard_sub">Habit Stabilization Dashboard</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--slate);margin:0">
+      🔥 <span data-i18n="streak_title">Maintain Your Streak</span>
+    </h2>
+    <p style="font-size:.83rem;color:var(--muted);margin-top:.4rem" data-i18n="streak_sub">
+      Daily check-ins build lasting health habits · No pressure, just progress
+    </p>
+  </div>
+
+  <!-- ── STREAK STATS ──────────────────────────────────────────────── -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:1.4rem">
+    <div style="text-align:center;background:linear-gradient(135deg,#ebfafa,#f0f9ff);border:1.5px solid #94d2bd;border-radius:16px;padding:1.2rem .8rem">
+      <div id="currentStreakVal"
+           style="font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:900;color:var(--teal-dark);line-height:1">
+        {{ current_streak }}
+      </div>
+      <div style="font-size:.68rem;font-weight:800;color:var(--muted);text-transform:uppercase;margin-top:5px"
+           data-i18n="current_streak">Current Streak</div>
+      <div style="font-size:1.3rem;margin-top:4px">🔥</div>
+    </div>
+    <div style="text-align:center;background:#fffbeb;border:1.5px solid #fcd34d;border-radius:16px;padding:1.2rem .8rem">
+      <div id="bestStreakVal"
+           style="font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:900;color:#92400e;line-height:1">
+        {{ best_streak }}
+      </div>
+      <div style="font-size:.68rem;font-weight:800;color:var(--muted);text-transform:uppercase;margin-top:5px"
+           data-i18n="best_streak">Best Streak</div>
+      <div style="font-size:1.3rem;margin-top:4px">🏆</div>
+    </div>
+    <div style="text-align:center;background:#f0fdf4;border:1.5px solid #86efac;border-radius:16px;padding:1.2rem .8rem">
+      <div id="consistencyVal"
+           style="font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:900;color:#166534;line-height:1">
+        {{ consistency }}%
+      </div>
+      <div style="font-size:.68rem;font-weight:800;color:var(--muted);text-transform:uppercase;margin-top:5px"
+           data-i18n="this_week">This Week</div>
+      <div style="font-size:1.3rem;margin-top:4px">📅</div>
+    </div>
+  </div>
+
+  <!-- ── WEEKLY CALENDAR ───────────────────────────────────────────── -->
+  <div style="text-align:center;margin-bottom:1.4rem">
+    <div style="font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.7rem"
+         data-i18n="this_week">This Week</div>
+    <div class="week-row" id="weekRow">
+      {% for day in week_days %}
+      <div class="day-dot">
+        <div class="day-circle {% if day.checked %}done{% endif %} {% if day.date == today %}today{% endif %}">
+          {% if day.checked %}✓{% else %}{{ day.short[0] }}{% endif %}
+        </div>
+        <div class="day-label">{{ day.short }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       TODAY'S CHECK-IN  — redesigned to match screenshot spec
+  ══════════════════════════════════════════════════════════════════ -->
+  <div id="checkinSection">
+  {% if already_checked %}
+  <!-- DONE STATE -->
+  <div style="text-align:center;background:linear-gradient(135deg,#f0fdf4,#ecfdf5);
+              border:1.5px solid #86efac;border-radius:20px;padding:2rem;margin-bottom:1.2rem">
+    <div style="font-size:2.4rem;margin-bottom:.6rem">✅</div>
+    <div style="font-weight:800;color:#166534;font-size:1rem" data-i18n="checkin_done_title">Today's check-in complete!</div>
+    <div style="font-size:.82rem;color:var(--muted);margin-top:.4rem" data-i18n="checkin_done_sub">
+      Your streak is safe. Come back tomorrow to keep it going.
+    </div>
+    <div style="font-size:.8rem;font-weight:800;color:var(--teal-dark);margin-top:.9rem">
+      🔥 <span id="streakMsg">{{ current_streak }}</span><span data-i18n="streak_active_msg">-day streak active</span>
+    </div>
+  </div>
+  {% else %}
+  <!-- CHECK-IN FORM -->
+  <div style="background:linear-gradient(135deg,#f0fafa,#e8f8f8);border:1.5px solid #b2e4e4;
+              border-radius:20px;padding:1.6rem;margin-bottom:1.2rem;box-shadow:0 4px 20px rgba(10,147,150,.07)">
+
+    <!-- Title bar -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.4rem">
+      <div style="font-size:1.3rem">📋</div>
+      <div style="font-size:.8rem;font-weight:900;text-transform:uppercase;letter-spacing:.12em;color:var(--teal-dark)"
+           data-i18n="todays_checkin">TODAY'S CHECK-IN</div>
+    </div>
+
+    <!-- 2-column grid -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+
+      <!-- Sleep Hours -->
+      <div>
+        <label style="display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;
+                      letter-spacing:.08em;color:var(--teal-dark);margin-bottom:6px"
+               data-i18n="sleep_hours_label">😴 SLEEP HOURS</label>
+        <input type="number" id="ci_sleep" placeholder="e.g. 7" min="2" max="14" step="0.5"
+               style="width:100%;padding:11px 14px;border:1.5px solid #c8e8e8;border-radius:10px;
+                      font-family:'Sora',sans-serif;font-size:.9rem;background:white;
+                      box-sizing:border-box;transition:border-color .2s;outline:none"
+               onfocus="this.style.borderColor='var(--teal)'"
+               onblur="this.style.borderColor='#c8e8e8'">
+      </div>
+
+      <!-- Steps / Activity -->
+      <div>
+        <label style="display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;
+                      letter-spacing:.08em;color:var(--teal-dark);margin-bottom:6px"
+               data-i18n="activity_label_ci">🚶 STEPS / ACTIVITY (MINS)</label>
+        <input type="number" id="ci_activity" placeholder="e.g. 30" min="0" max="300"
+               style="width:100%;padding:11px 14px;border:1.5px solid #c8e8e8;border-radius:10px;
+                      font-family:'Sora',sans-serif;font-size:.9rem;background:white;
+                      box-sizing:border-box;transition:border-color .2s;outline:none"
+               onfocus="this.style.borderColor='var(--teal)'"
+               onblur="this.style.borderColor='#c8e8e8'">
+      </div>
+
+      <!-- Diet Adherence -->
+      <div>
+        <label style="display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;
+                      letter-spacing:.08em;color:var(--teal-dark);margin-bottom:6px"
+               data-i18n="diet_label_ci">🥗 DIET ADHERENCE</label>
+        <select id="ci_diet"
+                style="width:100%;padding:11px 14px;border:1.5px solid #c8e8e8;border-radius:10px;
+                       font-family:'Sora',sans-serif;font-size:.88rem;background:white;
+                       box-sizing:border-box;cursor:pointer;appearance:auto;outline:none">
+          <option value="yes"     data-i18n-opt="diet_yes">✅ Yes — ate well today</option>
+          <option value="partial" data-i18n-opt="diet_partial">⚠️ Partial — could be better</option>
+          <option value="no"      data-i18n-opt="diet_no">❌ No — off track today</option>
+        </select>
+      </div>
+
+      <!-- Mood -->
+      <div>
+        <label style="display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;
+                      letter-spacing:.08em;color:var(--teal-dark);margin-bottom:6px"
+               data-i18n="mood_label_ci">😊 MOOD / STRESS LEVEL</label>
+        <select id="ci_mood"
+                style="width:100%;padding:11px 14px;border:1.5px solid #c8e8e8;border-radius:10px;
+                       font-family:'Sora',sans-serif;font-size:.88rem;background:white;
+                       box-sizing:border-box;cursor:pointer;appearance:auto;outline:none">
+          <option value="great"    data-i18n-opt="mood_great">😄 Great — low stress</option>
+          <option value="ok" selected data-i18n-opt="mood_ok">😐 Okay — moderate</option>
+          <option value="stressed" data-i18n-opt="mood_stressed">😟 Stressed — high stress</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Glucose — full width -->
+    <div style="margin-bottom:20px">
+      <label style="display:block;font-size:.72rem;font-weight:800;text-transform:uppercase;
+                    letter-spacing:.08em;color:var(--teal-dark);margin-bottom:6px"
+             data-i18n="glucose_label_ci">🩸 GLUCOSE CHECK DONE TODAY?</label>
+      <select id="ci_glucose"
+              style="width:100%;padding:11px 14px;border:1.5px solid #c8e8e8;border-radius:10px;
+                     font-family:'Sora',sans-serif;font-size:.88rem;background:white;
+                     box-sizing:border-box;cursor:pointer;appearance:auto;outline:none">
+        <option value="yes" data-i18n-opt="glucose_yes">✅ Yes — checked</option>
+        <option value="no"  data-i18n-opt="glucose_no">❌ Not today</option>
+      </select>
+    </div>
+
+    <!-- CTA Button -->
+    <button onclick="submitCheckin()" id="checkinBtn"
+            style="width:100%;padding:15px;border:none;border-radius:14px;cursor:pointer;
+                   background:linear-gradient(135deg,#0a9396,#005f73);color:white;
+                   font-family:'Sora',sans-serif;font-size:1rem;font-weight:800;
+                   letter-spacing:.02em;box-shadow:0 4px 18px rgba(10,147,150,.35);
+                   transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px"
+            onmouseover="this.style.transform='translateY(-1px)';this.style.boxShadow='0 6px 22px rgba(10,147,150,.45)'"
+            onmouseout="this.style.transform='';this.style.boxShadow='0 4px 18px rgba(10,147,150,.35)'"
+            data-i18n="checkin_cta">
+      ✓ Complete Check-In &amp; Keep Streak
+    </button>
+  </div>
+  {% endif %}
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════════
+       ACTIVE CHALLENGES SECTION
+  ══════════════════════════════════════════════════════════════════ -->
+  <div style="background:white;border:1.5px solid var(--border);border-radius:16px;
+              padding:1.2rem 1.4rem;margin-bottom:1.2rem">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span style="font-size:1.1rem">🎮</span>
+        <span style="font-size:.75rem;font-weight:900;text-transform:uppercase;letter-spacing:.1em;color:var(--slate)"
+              data-i18n="active_challenges_title">ACTIVE CHALLENGES</span>
+      </div>
+      <a href="/challenges"
+         style="font-size:.78rem;font-weight:700;color:var(--teal);text-decoration:none"
+         data-i18n="view_all_challenges">View All →</a>
+    </div>
+
+    {% if active_challenges %}
+      {% for ch in active_challenges[:2] %}
+      <div style="display:flex;align-items:center;gap:12px;background:#f8fbfc;border-radius:12px;
+                  padding:.9rem 1rem;margin-bottom:8px;border:1px solid #e5f4f4">
+        <span style="font-size:1.6rem">{{ ch.icon }}</span>
+        <div style="flex:1;min-width:0">
+          <div style="font-size:.85rem;font-weight:700;color:var(--slate);margin-bottom:4px">{{ ch.name }}</div>
+          <div class="progress-bar" style="height:6px;margin-bottom:4px">
+            <div class="progress-fill" style="width:{{ (ch.progress / ch.days * 100)|int }}%;height:6px"></div>
+          </div>
+          <div style="font-size:.7rem;color:var(--muted);font-weight:600">
+            <span data-i18n="day_slash">Day</span> {{ ch.progress }}/{{ ch.days }}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+    <div style="background:#f8fbfc;border-radius:12px;padding:1.4rem;text-align:center;
+                border:1px dashed #c8e8e8">
+      <div style="font-size:.85rem;color:var(--muted);margin-bottom:4px"
+           data-i18n="no_active_challenges_yet">No active challenges yet.</div>
+      <a href="/challenges"
+         style="font-size:.85rem;color:var(--teal);font-weight:800;text-decoration:none"
+         data-i18n="join_a_challenge">Join a challenge →</a>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer-box" style="margin-bottom:1rem">
+    <strong data-i18n="streak_purpose_label">🎯 Purpose:</strong>
+    <span data-i18n="streak_purpose">This streak system is for motivation and habit building only.
+      Missing a day is completely okay — restart anytime. This is not a medical monitoring tool.</span>
+  </div>
+
+  <div class="btn-row spaced">
+    <a href="/"               class="btn btn-ghost"   data-i18n="home">↩ Home</a>
+    <a href="/download-report" class="btn btn-primary" data-i18n="download_report">📄 Download Report</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const GUEST_STREAK_KEY = 'diarisk_guest_streak';
+const IS_LOGGED_IN = {{ 'true' if is_logged_in else 'false' }};
+const TODAY = '{{ today }}';
+
+// ── Translate <select> <option> elements with data-i18n-opt ──────────────────
+// Called by applyTranslations hook and on page load
+function translateSelectOptions() {
+  document.querySelectorAll('option[data-i18n-opt]').forEach(function(opt) {
+    var key = opt.getAttribute('data-i18n-opt');
+    var val = (window.t && window.t(key));
+    if (val) opt.textContent = val;
+  });
+}
+// Hook into the global i18n system: re-translate options whenever language changes
+document.addEventListener('DOMContentLoaded', function() {
+  translateSelectOptions();
+  // Patch applyTranslations to also re-translate options
+  var _orig = window.applyTranslations;
+  window.applyTranslations = function() {
+    if (_orig) _orig();
+    translateSelectOptions();
+  };
+});
+
+// ── LOAD GUEST STREAK FROM LOCALSTORAGE ON PAGE LOAD ─────────────────────────
+document.addEventListener('DOMContentLoaded', function() {
+  if (IS_LOGGED_IN) return;
+
+  var stored = null;
+  try {
+    var raw = localStorage.getItem(GUEST_STREAK_KEY);
+    if (raw) stored = JSON.parse(raw);
+  } catch(e) { stored = null; }
+
+  if (!stored || !stored.current) return;
+
+  document.getElementById('currentStreakVal').textContent = stored.current || 0;
+  document.getElementById('bestStreakVal').textContent    = stored.best    || 0;
+
+  var weeklyData = stored.weekly_data || [];
+  var checkedDays = 0;
+  var weekRow = document.getElementById('weekRow');
+  if (weekRow) {
+    weekRow.querySelectorAll('.day-circle').forEach(function(circle, idx) {
+      var d = new Date();
+      d.setDate(d.getDate() - (6 - idx));
+      var iso = d.toISOString().split('T')[0];
+      if (weeklyData.includes(iso)) {
+        circle.classList.add('done');
+        circle.textContent = '✓';
+        checkedDays++;
+      }
+    });
+  }
+  document.getElementById('consistencyVal').textContent = Math.round((checkedDays / 7) * 100) + '%';
+
+  var lastUpdated = stored.last_updated || '';
+  if (lastUpdated === TODAY) {
+    showCheckinDone(stored.current);
+  }
+
+  fetch('/streak/restore', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(stored)
+  }).catch(function() {});
+});
+
+// ── SHOW CHECK-IN DONE STATE ─────────────────────────────────────────────────
+function showCheckinDone(streakNum) {
+  var section = document.getElementById('checkinSection');
+  if (!section) return;
+  var titleTxt  = (window.t && window.t('checkin_done_title'))  || "Today's check-in complete!";
+  var subTxt    = (window.t && window.t('checkin_done_sub'))    || 'Your streak is safe. Come back tomorrow to keep it going.';
+  var activeTxt = (window.t && window.t('streak_active_msg'))   || '-day streak active';
+  section.innerHTML =
+    '<div style="text-align:center;background:linear-gradient(135deg,#f0fdf4,#ecfdf5);' +
+    'border:1.5px solid #86efac;border-radius:20px;padding:2rem;margin-bottom:1.2rem">' +
+    '<div style="font-size:2.4rem;margin-bottom:.6rem">✅</div>' +
+    '<div style="font-weight:800;color:#166534;font-size:1rem">' + titleTxt + '</div>' +
+    '<div style="font-size:.82rem;color:var(--muted);margin-top:.4rem">' + subTxt + '</div>' +
+    '<div style="font-size:.8rem;font-weight:800;color:var(--teal-dark);margin-top:.9rem">' +
+    '🔥 ' + streakNum + activeTxt + '</div></div>';
+}
+
+// ── SUBMIT CHECK-IN ───────────────────────────────────────────────────────────
+function submitCheckin() {
+  var btn = document.getElementById('checkinBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = (window.t && window.t('saving_label')) || '⏳ Saving...';
+  }
+
+  var fd = new FormData();
+  fd.append('sleep',           document.getElementById('ci_sleep').value);
+  fd.append('activity_mins',   document.getElementById('ci_activity').value);
+  fd.append('diet_ok',         document.getElementById('ci_diet').value);
+  fd.append('mood',            document.getElementById('ci_mood').value);
+  fd.append('glucose_checked', document.getElementById('ci_glucose').value);
+
+  fetch('/streak/checkin', { method: 'POST', body: fd })
+    .then(function(r) { return r.json(); })
+    .then(function(data) {
+      if (data.status === 'ok' || data.status === 'already_checked') {
+        var streakNum = data.current_streak || 0;
+
+        var cv = document.getElementById('currentStreakVal');
+        var bv = document.getElementById('bestStreakVal');
+        if (cv) cv.textContent = streakNum;
+        if (bv) bv.textContent = data.best_streak || 0;
+
+        if (!IS_LOGGED_IN) {
+          var toStore = {
+            current:      data.current_streak || 0,
+            best:         data.best_streak    || 0,
+            last_updated: data.last_updated   || TODAY,
+            weekly_data:  data.weekly_data    || [],
+            log:          []
+          };
+          try { localStorage.setItem(GUEST_STREAK_KEY, JSON.stringify(toStore)); } catch(e) {}
+        }
+
+        var weekRow = document.getElementById('weekRow');
+        if (weekRow) {
+          var dots = weekRow.querySelectorAll('.day-circle');
+          if (dots.length > 0) {
+            var todayDot = dots[dots.length - 1];
+            todayDot.classList.add('done');
+            todayDot.textContent = '✓';
+          }
+        }
+
+        var days = document.querySelectorAll('#weekRow .day-circle');
+        var checkedCount = 0;
+        days.forEach(function(d) { if (d.classList.contains('done')) checkedCount++; });
+        var consEl = document.getElementById('consistencyVal');
+        if (consEl) consEl.textContent = Math.round((checkedCount / 7) * 100) + '%';
+
+        showCheckinDone(streakNum);
+      } else {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = (window.t && window.t('checkin_cta')) || '✓ Complete Check-In & Keep Streak';
+        }
+      }
+    })
+    .catch(function() {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = (window.t && window.t('checkin_cta')) || '✓ Complete Check-In & Keep Streak';
+      }
+    });
+}
+</script>
+{% endblock %}

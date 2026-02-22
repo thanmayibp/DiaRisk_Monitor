@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+<div class="progress-strip"><div class="pip done"></div><div class="pip done"></div><div class="pip active"></div></div>
+<div class="card" style="margin-top:1rem">
+
+  <div style="text-align:center;margin-bottom:.5rem">
+    <div style="font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)" data-i18n="assessment_complete">Risk Assessment Complete</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--slate);margin-top:4px">
+      <span data-i18n="results_for">Results for</span> {{ name }}
+    </h2>
+    <div style="font-size:.8rem;color:var(--muted);margin-top:4px">
+      Age: {{ age }} · Weight: {{ weight }} kg{% if bmi %} · BMI: {{ bmi }}{% endif %}{% if height %} · Height: {{ height }} cm{% endif %}
+    </div>
+  </div>
+
+  {% set gc = '#16a34a' if color=='green' else ('#d97706' if color=='orange' else '#dc2626') %}
+
+  <!-- SCORE -->
+  <div class="score-display">
+    <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.8rem" data-i18n="your_risk_score">Your Diabetes Risk Score</div>
+    <div class="score-badge" style="border-color:{{ gc }}">
+      <div class="score-number" style="color:{{ gc }}">{{ score }}<span class="score-denom" style="color:{{ gc }}"> / 10</span></div>
+    </div>
+    <div style="font-size:.76rem;color:var(--muted);margin-top:.4rem" data-i18n="score_basis">Based on ML-derived clinical risk factors and reported symptoms</div>
+  </div>
+
+  <div class="result-cat" style="color:{{ gc }}">
+    {% if color=='green' %}🟢 <span data-i18n="low_risk">Low Risk</span>
+    {% elif color=='orange' %}🟡 <span data-i18n="moderate_risk">Prediabetic Risk Zone</span>
+    {% else %}🔴 <span data-i18n="high_risk">High Risk — Consult a Doctor</span>{% endif %}
+  </div>
+
+  <!-- MANDATORY DOCTOR CONSULTATION FOR ALL USERS -->
+  <div style="background:linear-gradient(135deg,#fff7ed,#fef3c7);border:2px solid #f59e0b;border-radius:14px;padding:1.1rem 1.3rem;margin:1.2rem 0;display:flex;align-items:flex-start;gap:12px">
+    <div style="font-size:1.8rem;flex-shrink:0">🏥</div>
+    <div>
+      <div style="font-weight:800;font-size:.88rem;color:#92400e;margin-bottom:4px" data-i18n="consult_mandatory_title">Doctor Consultation Recommended</div>
+      <div style="font-size:.83rem;color:#78350f;line-height:1.5" data-i18n="consult_mandatory_msg">
+        Please consult a qualified doctor within 2 days for proper medical evaluation.
+      </div>
+      {% if color == 'red' %}
+      <div style="font-size:.78rem;font-weight:700;color:#dc2626;margin-top:4px" data-i18n="consult_urgent">⚠ Elevated risk detected — prioritise your appointment.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- FACTORS & SYMPTOMS BAR CHART -->
+  <div class="graph-section" style="margin-top:1.4rem">
+    <h4>📊 <span data-i18n="risk_factors_symptoms">Your Risk Factors &amp; Symptoms</span></h4>
+    <div class="graph-tabs">
+      <button class="graph-tab active" onclick="showGraph('factors',this)" data-i18n="risk_factors_tab">Risk Factors</button>
+      <button class="graph-tab" onclick="showGraph('symptoms',this)" data-i18n="symptoms_tab">Symptoms</button>
+    </div>
+    <div id="graph-factors" class="graph-panel show">
+      <canvas id="factorsChart" class="chart"></canvas>
+    </div>
+    <div id="graph-symptoms" class="graph-panel">
+      <canvas id="symptomsChart" class="chart"></canvas>
+    </div>
+  </div>
+
+  <!-- AI PRE-LAB ESTIMATION -->
+  {% if ai_est %}
+  <div class="ai-banner" style="{% if ai_est.color=='green' %}background:linear-gradient(135deg,#064e3b,#065f46){% elif ai_est.color=='orange' %}background:linear-gradient(135deg,#78350f,#92400e){% else %}background:linear-gradient(135deg,#7f1d1d,#991b1b){% endif %}">
+    <div class="ai-label">🤖 <span data-i18n="ai_estimation">AI-Assisted Early Risk Estimation · For Awareness Only</span></div>
+    <div class="ai-tendency"><span data-i18n="ai_lifestyle_tendency">Lifestyle Tendency:</span> {{ ai_est.tendency }}</div>
+    <div class="ai-guidance">{{ ai_est.guidance }}</div>
+    <div style="font-size:.65rem;opacity:.6;margin-top:.6rem" data-i18n="ai_disclaimer">⚠️ This is NOT a diagnosis. Based on lifestyle factors only. Lab tests are required for clinical confirmation.</div>
+  </div>
+  {% endif %}
+
+  <!-- DIET RECOMMENDATION -->
+  <div class="info-box" style="margin-top:1.4rem">
+    <h4>🥗 <span data-i18n="diet_advice">Diet Recommendation</span></h4>
+    <p>{{ diet }}</p>
+  </div>
+
+  <!-- FOOD GUIDANCE SECTION -->
+  <div style="margin:1.4rem 0">
+    <div style="font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--slate);margin-bottom:.9rem" data-i18n="food_guidance_title">🍽 Food Guidance</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+
+      <!-- Foods to EAT -->
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:1rem">
+        <div style="font-size:.74rem;font-weight:800;color:#166534;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem" data-i18n="foods_to_eat">✅ Foods to Eat</div>
+        <ul style="list-style:none;padding:0;margin:0;font-size:.78rem;color:#14532d;line-height:1.8">
+          <li>🌾 <span data-i18n="food_whole_grains">Whole grains — millets, brown rice, oats</span></li>
+          <li>🥬 <span data-i18n="food_leafy_veg">Green leafy vegetables</span></li>
+          <li>🥦 <span data-i18n="food_nonstarchy_veg">Non-starchy vegetables</span></li>
+          <li>🫘 <span data-i18n="food_pulses">Pulses and legumes</span></li>
+          <li>🍳 <span data-i18n="food_lean_protein">Lean proteins — dal, eggs, fish</span></li>
+          <li>🌰 <span data-i18n="food_nuts">Nuts and seeds (limited quantity)</span></li>
+          <li>🍎 <span data-i18n="food_low_gi_fruits">Low-GI fruits — apple, guava, berries</span></li>
+          <li>💧 <span data-i18n="food_water">Plenty of water (8+ glasses/day)</span></li>
+        </ul>
+      </div>
+
+      <!-- Foods to AVOID -->
+      <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:1rem">
+        <div style="font-size:.74rem;font-weight:800;color:#991b1b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem" data-i18n="foods_to_avoid">❌ Foods to Avoid</div>
+        <ul style="list-style:none;padding:0;margin:0;font-size:.78rem;color:#7f1d1d;line-height:1.8">
+          <li>🍬 <span data-i18n="avoid_sugar">Refined sugar and sweets</span></li>
+          <li>🥤 <span data-i18n="avoid_ssb">Sugar-sweetened beverages</span></li>
+          <li>🍚 <span data-i18n="avoid_white_rice">White rice and refined flour (maida)</span></li>
+          <li>🥐 <span data-i18n="avoid_bakery">Bakery items and packaged snacks</span></li>
+          <li>🍟 <span data-i18n="avoid_fried">Fried and oily foods</span></li>
+          <li>🏭 <span data-i18n="avoid_processed">Processed foods</span></li>
+          <li>🍌 <span data-i18n="avoid_high_sugar_fruits">High-sugar fruits in excess</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- MICRO ACTIONS -->
+  {% if micro_actions %}
+  <div class="micro-actions">
+    <h4>🎯 <span data-i18n="micro_actions">Your Personalized Micro-Actions</span></h4>
+    <div class="action-cards">
+      {% for action in micro_actions %}
+      <div class="action-card">
+        <div class="action-ico">{{ action.icon }}</div>
+        <div class="action-body">
+          <div class="action-title">{{ action.title }}</div>
+          <div class="action-desc">{{ action.desc }}</div>
+          <span class="action-tag">{{ action.tag }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- VIDEOS -->
+  <div class="video-section">
+    <h3>🎥 <span data-i18n="educational_videos">Educational Videos</span></h3>
+    <div class="video-grid">
+      <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/wZAjVQWbMlE" title="Understanding Diabetes" allowfullscreen loading="lazy"></iframe>
+        <div class="video-title" data-i18n="video_understanding_diabetes">Understanding Diabetes</div>
+      </div>
+      <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/pqbqLcQDtSg" title="Lifestyle Changes" allowfullscreen loading="lazy"></iframe>
+        <div class="video-title" data-i18n="video_lifestyle">Lifestyle Changes to Prevent Diabetes</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer-box">
+    <strong>⚠ <span data-i18n="medical_disclaimer_title">Medical Disclaimer:</span></strong>
+    <span data-i18n="medical_disclaimer_text">This tool does not provide medical diagnosis or treatment. Results are for educational awareness only. Always consult a qualified healthcare professional.</span>
+  </div>
+
+  <div class="btn-row spaced">
+    <a href="/" class="btn btn-ghost" data-i18n="start_over">↩ Start Over</a>
+    <div style="display:flex;gap:8px">
+      {% if is_logged_in %}
+      <a href="/streak" class="btn btn-amber" data-i18n="maintain_streak">🔥 Maintain Streak</a>
+      {% else %}
+      <a href="/streak" class="btn btn-amber" data-i18n="maintain_streak" title="Sign up to keep your streak permanently!">🔥 Maintain Streak 👤</a>
+      {% endif %}
+      <a href="/download-report" class="btn btn-primary" data-i18n="download_report">📄 Download Report</a>
+    </div>
+  </div>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+const FACTORS={{ factors|tojson|safe }};
+const SYMPTOMS={{ symptoms|tojson|safe }};
+const FACTOR_LABELS={
+  'family_history':'Family History','overweight':'Overweight/Obese',
+  'sedentary':'Sedentary Lifestyle','age_over45':'Age Over 45',
+  'high_bp_chol':'High BP / Cholesterol','poor_diet':'Poor Diet',
+  'insulin_resistance':'Insulin Resistance'
+};
+const SYMPTOM_LABELS={
+  'frequent_urination':'Frequent Urination','excessive_thirst':'Excessive Thirst',
+  'increased_hunger':'Increased Hunger','fatigue':'Fatigue',
+  'blurred_vision':'Blurred Vision','slow_healing':'Slow Healing',
+  'tingling':'Tingling / Numbness','sudden_weight_loss':'Sudden Weight Loss',
+  'frequent_infections':'Frequent Infections'
+};
+
+function showGraph(name, btn){
+  document.querySelectorAll('.graph-panel').forEach(p=>p.classList.remove('show'));
+  document.querySelectorAll('.graph-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('graph-'+name).classList.add('show');
+  if(btn) btn.classList.add('active');
+}
+
+const allFactors = Object.keys(FACTOR_LABELS);
+new Chart(document.getElementById('factorsChart'),{
+  type:'bar',
+  data:{labels:allFactors.map(k=>FACTOR_LABELS[k]),
+    datasets:[{label:'Present',data:allFactors.map(k=>FACTORS.includes(k)?1:0),
+      backgroundColor:allFactors.map(k=>FACTORS.includes(k)?'#0a939699':'#94d2bd55'),
+      borderColor:allFactors.map(k=>FACTORS.includes(k)?'#0a9396':'#94d2bd'),borderWidth:2,borderRadius:6}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},
+    scales:{x:{max:1,ticks:{callback:v=>v===1?'Present':'Absent',font:{size:10}},grid:{display:false}},y:{ticks:{font:{size:10}}}}}
+});
+
+const allSymptoms = Object.keys(SYMPTOM_LABELS);
+new Chart(document.getElementById('symptomsChart'),{
+  type:'bar',
+  data:{labels:allSymptoms.map(k=>SYMPTOM_LABELS[k]),
+    datasets:[{label:'Present',data:allSymptoms.map(k=>SYMPTOMS.includes(k)?1:0),
+      backgroundColor:allSymptoms.map(k=>SYMPTOMS.includes(k)?'#e6394688':'#94d2bd55'),
+      borderColor:allSymptoms.map(k=>SYMPTOMS.includes(k)?'#e63946':'#94d2bd'),borderWidth:2,borderRadius:6}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},
+    scales:{x:{max:1,ticks:{callback:v=>v===1?'Present':'Absent',font:{size:10}},grid:{display:false}},y:{ticks:{font:{size:10}}}}}
+});
+</script>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div class="progress-strip"><div class="pip done"></div><div class="pip active"></div><div class="pip"></div></div>
+  <div class="card" style="margin-top:1rem;">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title" data-t-key="symptoms_check">Symptoms</div>
+        <div class="step-sub" data-t-key="symptoms_sub">Has the patient experienced any of these?</div>
+      </div>
+    </div>
+    <form action="/risk-step-2" method="POST">
+      <div class="check-grid">
+        <label class="check-card">
+          <input type="checkbox" name="symptoms" value="frequent_urination">
+          <div class="tick-box"></div>
+          <div class="check-text" data-t-key="sym_urination">🚽 Frequent urination (especially at night)</div>
+        </label>
+        <label class="check-card">
+          <input type="checkbox" name="symptoms" value="excessive_thirst">
+          <div class="tick-box"></div>
+          <div class="check-text" data-t-key="sym_thirst">💧 Excessive or unusual thirst</div>
+        </label>
+        <label class="check-card">
+          <input type="checkbox" name="symptoms" value="increased_hunger">
+          <div class="tick-box"></div>
+          <div class="check-text" data-t-key="sym_hunger">🍽️ Increased hunger even after eating</div>
+        </label>
+        <label class="check-card">
+          <input type="checkbox" name="symptoms" value="fatigue">
+          <div class="tick-box"></div>
+          <div class="check-text" data-t-key="sym_fatigue">😴 Persistent fatigue or low energy</div>
+        </label>
+        <label class="check-card">
+          <input type="checkbox" name="symptoms" value="blurred_vision">
+          <div class="tick-box"></div>
+          <div class="check-text" data-t-key="sym_vision">👁️ Blurred or hazy vision</div>
+        </label>
+        <label class="check-card">
+          <input type="checkbox" name="symptoms" value="slow_healing">
+          <div class="tick-box"></div>
+          <div class="check-text" data-t-key="sym_healing">🩹 Slow healing wounds or cuts</div>
+        </label>
+        <label class="check-card" style="grid-column:1/-1; max-width:49%;">
+          <input type="checkbox" name="symptoms" value="tingling">
+          <div class="tick-box"></div>
+          <div class="check-text" data-t-key="sym_tingling">⚡ Tingling or numbness (hands/feet)</div>
+        </label>
+      </div>
+      <div class="btn-row spaced">
+        <a href="/risk-step-1" class="btn btn-ghost" data-t-key="back">← Back</a>
+        <button type="submit" class="btn btn-primary" data-t-key="see_results">See My Results →</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

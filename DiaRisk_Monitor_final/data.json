@@ -1,0 +1,81 @@
+[
+  {
+    "timestamp": "2026-02-20T16:58:06.851052",
+    "role": "Patient",
+    "name": "Test User",
+    "age": 50,
+    "weight": 75.0,
+    "type": "risk_assessment",
+    "score": 4.9,
+    "category": "Prediabetic Risk",
+    "color": "orange",
+    "factors": [
+      "family_history",
+      "overweight",
+      "age_over45"
+    ],
+    "symptoms": [
+      "fatigue",
+      "blurred_vision"
+    ],
+    "diet_advice": "Practice portion control and significantly reduce sugar and refined carbohydrates. Choose low-glycaemic index foods, increase dietary fibre, and avoid sugar-sweetened beverages."
+  },
+  {
+    "timestamp": "2026-02-20T16:58:06.909134",
+    "role": "Patient",
+    "name": "Diabetic User",
+    "age": 60,
+    "weight": 85.0,
+    "type": "control_assessment",
+    "emergency": false,
+    "glucose": {
+      "fbs": "180",
+      "frequency": "irregular",
+      "ppbs": "240",
+      "rbs": ""
+    },
+    "duration": "gt5",
+    "vitals": [
+      "bmi_high",
+      "high_bp"
+    ],
+    "symptoms": [
+      "frequent_urination",
+      "tingling"
+    ],
+    "glucose_score": 24,
+    "duration_score": 10,
+    "vitals_score": 12,
+    "symptoms_score": 6,
+    "score": 5.8,
+    "category": "Moderately Controlled",
+    "color": "orange",
+    "diet_advice": "Reduce carbohydrate portions, avoid sugary snacks, increase vegetable and fibre intake, and follow a structured meal plan with your dietitian."
+  },
+  {
+    "timestamp": "2026-02-20T16:58:06.917516",
+    "role": "Patient",
+    "name": "Emergency User",
+    "age": 65,
+    "weight": 90.0,
+    "type": "control_assessment",
+    "emergency": true,
+    "glucose": {
+      "fbs": "400",
+      "frequency": "rare_never",
+      "ppbs": "",
+      "rbs": ""
+    },
+    "duration": "gt5",
+    "vitals": [],
+    "symptoms": [],
+    "glucose_score": 20,
+    "duration_score": 10,
+    "vitals_score": 0,
+    "symptoms_score": 0,
+    "score": null,
+    "category": "Emergency",
+    "color": "emergency",
+    "diet_advice": ""
+  }
+]

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DiaRisk Monitor — Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sora',sans-serif;background:white;color:#1a2332;font-size:13px;line-height:1.5}
+.page{max-width:760px;margin:0 auto;padding:36px 40px 30px}
+.header{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #0a9396;padding-bottom:18px;margin-bottom:20px}
+.logo-area{display:flex;align-items:center;gap:10px}
+.logo-icon{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,#0a9396,#005f73);display:flex;align-items:center;justify-content:center;font-size:22px}
+.logo-name{font-family:'Playfair Display',serif;font-size:1.4rem;color:#005f73}
+.logo-name span{color:#0a9396}
+.report-meta{text-align:right;font-size:.75rem;color:#5a7282}
+.notdevice{background:#fef9e7;border:1px solid #f5d060;border-radius:8px;padding:8px 14px;font-size:.72rem;color:#854d0e;margin-bottom:16px;text-align:center}
+.score-section{text-align:center;background:linear-gradient(135deg,#f0f9ff,#e8f6f6);border-radius:14px;padding:22px;margin-bottom:16px;border:2px solid #94d2bd}
+.score-big{font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;line-height:1}
+.score-cat{font-size:1.1rem;font-weight:700;margin-top:6px}
+/* MANDATORY consult box — always shown */
+.consult-all{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:2px solid #f59e0b;border-radius:10px;padding:12px 16px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start}
+.consult-all .ico{font-size:1.5rem;flex-shrink:0}
+.consult-all .msg{font-size:.82rem;color:#78350f;line-height:1.55}
+.consult-all .msg strong{color:#92400e}
+.section{margin-bottom:16px}
+.section-title{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#005f73;border-bottom:1px solid #dde6e8;padding-bottom:5px;margin-bottom:10px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info-item{background:#f8fbfc;border-radius:8px;padding:9px 12px}
+.info-item .lbl{font-size:.68rem;font-weight:700;text-transform:uppercase;color:#5a7282;margin-bottom:2px}
+.info-item .val{font-size:.88rem;font-weight:600;color:#1a2332}
+.tag{display:inline-block;background:#e8f6f6;color:#005f73;border-radius:20px;padding:3px 10px;font-size:.72rem;font-weight:700;margin:2px}
+.tag.present{background:#fef2f2;color:#dc2626}
+.diet-box{background:#f0f9ff;border-left:4px solid #0a9396;border-radius:0 8px 8px 0;padding:10px 14px;font-size:.83rem;color:#1e3a4a;line-height:1.6;margin-bottom:12px}
+/* Food guidance */
+.food-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.food-eat{background:#f0fdf4;border:1.5px solid #86efac;border-radius:8px;padding:10px 12px}
+.food-avoid{background:#fef2f2;border:1.5px solid #fca5a5;border-radius:8px;padding:10px 12px}
+.food-head{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.food-eat .food-head{color:#166534}
+.food-avoid .food-head{color:#991b1b}
+.food-list{list-style:none;padding:0;margin:0;font-size:.75rem;line-height:1.75}
+.food-eat .food-list{color:#14532d}
+.food-avoid .food-list{color:#7f1d1d}
+/* AI box */
+.ai-box{background:linear-gradient(135deg,#1e3a4a,#005f73);color:white;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.ai-box .ai-lbl{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;opacity:.7;margin-bottom:3px}
+.ai-box .ai-val{font-size:.9rem;font-weight:700}
+.ai-box .ai-note{font-size:.72rem;opacity:.7;margin-top:4px}
+.streak-box{background:linear-gradient(135deg,#ebfafa,#f0f9ff);border-radius:10px;padding:14px;text-align:center;border:1.5px solid #94d2bd;margin-bottom:14px}
+.streak-num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900;color:#005f73}
+.footer{margin-top:24px;border-top:1px solid #dde6e8;padding-top:12px;text-align:center;font-size:.68rem;color:#5a7282;line-height:1.7}
+@media print{.no-print{display:none}.page{padding:20px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-area">
+      <div class="logo-icon">🩺</div>
+      <div>
+        <div class="logo-name">Dia<span>Risk</span> Monitor</div>
+        <div style="font-size:.7rem;color:#5a7282">Health Risk Awareness Report</div>
+      </div>
+    </div>
+    <div class="report-meta">
+      <div>{{ report_date }}</div>
+      <div>{{ report_time }}</div>
+      <div>{{ r.get('role','Patient') }}</div>
+    </div>
+  </div>
+
+  <div class="notdevice">⚠ This report is for educational and awareness purposes only. Not a medical device. Not a diagnosis.</div>
+
+  <!-- SCORE -->
+  <div class="score-section">
+    {% if r.get('score') is not none %}
+    {% set gc = '#16a34a' if r.get('color')=='green' else ('#d97706' if r.get('color')=='orange' else '#dc2626') %}
+    <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#5a7282;margin-bottom:8px">
+      {{ 'Diabetes Risk Score' if r.get('type')=='risk_assessment' else 'Diabetes Control Score' }}
+    </div>
+    <div class="score-big" style="color:{{ gc }}">{{ r.get('score') }}<span style="font-size:1.6rem;color:#5a7282"> / 10</span></div>
+    <div class="score-cat" style="color:{{ gc }}">{{ r.get('category','') }}</div>
+    {% else %}
+    <div class="score-big" style="color:#dc2626">🚨</div>
+    <div class="score-cat" style="color:#dc2626">Emergency — Seek Immediate Medical Care</div>
+    {% endif %}
+  </div>
+
+  <!-- MANDATORY DOCTOR CONSULTATION — FOR ALL USERS, ALL RISK LEVELS -->
+  <div class="consult-all">
+    <div class="ico">🏥</div>
+    <div class="msg">
+      <strong>Doctor Consultation Recommended (All Users):</strong><br>
+      Please consult a qualified doctor within 2 days for proper medical evaluation.
+      {% if r.get('color') == 'red' %}
+      <strong style="display:block;margin-top:4px;color:#dc2626">⚠ Elevated risk detected — prioritise your appointment immediately.</strong>
+      {% elif r.get('color') == 'orange' %}
+      <span style="display:block;margin-top:4px">Moderate risk factors identified — early consultation helps prevent progression.</span>
+      {% else %}
+      <span style="display:block;margin-top:4px">Even at low risk, a routine medical check-up ensures continued good health.</span>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- PATIENT INFO -->
+  <div class="section">
+    <div class="section-title">Patient Information</div>
+    <div class="grid-2">
+      <div class="info-item"><div class="lbl">Name</div><div class="val">{{ r.get('name','—') }}</div></div>
+      <div class="info-item"><div class="lbl">Age</div><div class="val">{{ r.get('age','—') }} years</div></div>
+      <div class="info-item"><div class="lbl">Weight</div><div class="val">{{ r.get('weight','—') }} kg</div></div>
+      {% if r.get('height') %}<div class="info-item"><div class="lbl">Height</div><div class="val">{{ r.get('height') }} cm</div></div>{% endif %}
+      {% if r.get('bmi') %}<div class="info-item"><div class="lbl">BMI</div><div class="val">{{ r.get('bmi') }} kg/m²</div></div>{% endif %}
+    </div>
+  </div>
+
+  <!-- RISK FACTORS / SYMPTOMS -->
+  {% if r.get('type') == 'risk_assessment' %}
+  <div class="section">
+    <div class="section-title">Risk Factors Identified</div>
+    {% set factor_labels = {'family_history':'Family History','overweight':'Overweight/Obese','sedentary':'Sedentary Lifestyle','age_over45':'Age Over 45','high_bp_chol':'High BP/Cholesterol','poor_diet':'Poor Dietary Habits','insulin_resistance':'Insulin Resistance'} %}
+    {% for f in r.get('factors',[]) %}<span class="tag present">⚑ {{ factor_labels.get(f,f) }}</span>{% endfor %}
+    {% if not r.get('factors') %}<span style="color:#5a7282;font-size:.8rem">None selected</span>{% endif %}
+  </div>
+  {% endif %}
+
+  <div class="section">
+    <div class="section-title">Reported Symptoms</div>
+    {% set sym_labels = {'frequent_urination':'Frequent Urination','excessive_thirst':'Excessive Thirst','increased_hunger':'Increased Hunger','fatigue':'Fatigue','blurred_vision':'Blurred Vision','slow_healing':'Slow Wound Healing','tingling':'Tingling/Numbness','sudden_weight_loss':'Sudden Weight Loss','frequent_infections':'Frequent Infections'} %}
+    {% for s in r.get('symptoms',[]) %}<span class="tag present">● {{ sym_labels.get(s,s) }}</span>{% endfor %}
+    {% if not r.get('symptoms') %}<span style="color:#5a7282;font-size:.8rem">None reported</span>{% endif %}
+  </div>
+
+  <!-- GLUCOSE (control flow) -->
+  {% if r.get('glucose') %}
+  <div class="section">
+    <div class="section-title">Blood Glucose Readings</div>
+    <div class="grid-2">
+      {% if r.get('glucose',{}).get('fbs') %}<div class="info-item"><div class="lbl">Fasting (FBS)</div><div class="val">{{ r.glucose.fbs }} mg/dL</div></div>{% endif %}
+      {% if r.get('glucose',{}).get('ppbs') %}<div class="info-item"><div class="lbl">Post-Meal (PPBS)</div><div class="val">{{ r.glucose.ppbs }} mg/dL</div></div>{% endif %}
+      {% if r.get('glucose',{}).get('rbs') %}<div class="info-item"><div class="lbl">Random (RBS)</div><div class="val">{{ r.glucose.rbs }} mg/dL</div></div>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- AI ESTIMATION -->
+  {% if r.get('ai_estimation') %}
+  <div class="ai-box">
+    <div class="ai-lbl">🤖 AI-Assisted Early Risk Estimation · Awareness Only</div>
+    <div class="ai-val">Lifestyle Tendency: {{ r.ai_estimation.tendency }}</div>
+    <div class="ai-note">{{ r.ai_estimation.guidance }}</div>
+    <div style="font-size:.65rem;opacity:.55;margin-top:4px">⚠ NOT a diagnosis. Lab tests required for clinical confirmation.</div>
+  </div>
+  {% endif %}
+
+  <!-- DIET RECOMMENDATION -->
+  <div class="section">
+    <div class="section-title">Diet Recommendation</div>
+    <div class="diet-box">{{ r.get('diet_advice','') }}</div>
+  </div>
+
+  <!-- FOOD GUIDANCE -->
+  <div class="section">
+    <div class="section-title">🍽 Food Guidance</div>
+    <div class="food-grid">
+      <div class="food-eat">
+        <div class="food-head">✅ Foods to Eat</div>
+        <ul class="food-list">
+          <li>🌾 Whole grains — millets, brown rice, oats</li>
+          <li>🥬 Green leafy vegetables</li>
+          <li>🥦 Non-starchy vegetables</li>
+          <li>🫘 Pulses and legumes</li>
+          <li>🍳 Lean proteins — dal, eggs, fish</li>
+          <li>🌰 Nuts and seeds (limited)</li>
+          <li>🍎 Low-GI fruits — apple, guava, berries</li>
+          <li>💧 Plenty of water (8+ glasses/day)</li>
+        </ul>
+      </div>
+      <div class="food-avoid">
+        <div class="food-head">❌ Foods to Avoid</div>
+        <ul class="food-list">
+          <li>🍬 Refined sugar and sweets</li>
+          <li>🥤 Sugar-sweetened beverages</li>
+          <li>🍚 White rice and refined flour (maida)</li>
+          <li>🥐 Bakery items and packaged snacks</li>
+          <li>🍟 Fried and oily foods</li>
+          <li>🏭 Processed foods</li>
+          <li>🍌 High-sugar fruits in excess</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- STREAK -->
+  {% if streak > 0 %}
+  <div class="streak-box">
+    <div class="streak-num">🔥 {{ streak }}</div>
+    <div style="font-size:.76rem;font-weight:700;color:#005f73">Day Habit Streak Active</div>
+    <div style="font-size:.72rem;color:#5a7282;margin-top:2px">Keep checking in daily to maintain momentum</div>
+  </div>
+  {% endif %}
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>For educational and awareness purposes only · Not a medical device · Not a diagnosis or prescription</div>
+    <div style="margin-top:4px">Always consult a qualified healthcare professional for medical advice</div>
+    <div style="margin-top:6px;font-weight:700">© {{ current_year }} DiaRisk Monitor</div>
+  </div>
+
+  <div class="no-print" style="margin-top:20px;text-align:center">
+    <button onclick="window.print()" style="background:#0a9396;color:white;border:none;padding:10px 24px;border-radius:8px;font-family:'Sora',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;margin-right:10px">🖨 Print / Save PDF</button>
+    <a href="/" style="background:transparent;color:#0a9396;border:1.5px solid #0a9396;padding:9px 20px;border-radius:8px;font-family:'Sora',sans-serif;font-size:.88rem;font-weight:700;text-decoration:none">↩ Back to Home</a>
+  </div>
+</div>
+</body>
+</html>

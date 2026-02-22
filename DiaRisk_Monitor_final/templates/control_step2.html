@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div class="progress-strip"><div class="pip done"></div><div class="pip active"></div><div class="pip"></div></div>
+  <div class="card" style="margin-top:1rem;">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title" data-t-key="vitals_symptoms">Vitals & Numeric Readings</div>
+        <div class="step-sub" data-t-key="vitals_sub">Enter values from recent reports and select all symptoms that apply</div>
+      </div>
+    </div>
+
+    <form action="/control-step-2" method="POST">
+
+      <!-- NUMERIC VITAL INPUTS from medical reports -->
+      <div class="vitals-input-box">
+        <div class="vi-title" data-t-key="vitals_numeric_title">📋 Vital Signs from Medical Reports</div>
+        <div class="vitals-grid">
+          <div class="vital-field">
+            <label><span data-t-key="bmi_label">BMI</span> <span class="v-unit" data-t-key="bmi_unit">kg/m²</span></label>
+            <input type="number" name="bmi_val" data-t-placeholder="bmi_ph" placeholder="e.g. 27.5" min="10" max="70" step="0.1">
+          </div>
+          <div class="vital-field">
+            <label><span data-t-key="bp_sys_label">BP Systolic</span> <span class="v-unit" data-t-key="bp_sys_unit">mmHg</span></label>
+            <input type="number" name="bp_sys" data-t-placeholder="bp_sys_ph" placeholder="e.g. 145" min="60" max="250" step="1">
+          </div>
+          <div class="vital-field">
+            <label><span data-t-key="bp_dia_label">BP Diastolic</span> <span class="v-unit" data-t-key="bp_dia_unit">mmHg</span></label>
+            <input type="number" name="bp_dia" data-t-placeholder="bp_dia_ph" placeholder="e.g. 92" min="40" max="150" step="1">
+          </div>
+          <div class="vital-field">
+            <label><span data-t-key="sugar_fast_label">Fasting Sugar</span> <span class="v-unit" data-t-key="sugar_fast_unit">mg/dL</span></label>
+            <input type="number" name="sugar_fasting" data-t-placeholder="sugar_fast_ph" placeholder="e.g. 130" min="50" max="600" step="1">
+          </div>
+          <div class="vital-field">
+            <label><span data-t-key="sugar_post_label">Post-Meal Sugar</span> <span class="v-unit" data-t-key="sugar_post_unit">mg/dL</span></label>
+            <input type="number" name="sugar_postmeal" data-t-placeholder="sugar_post_ph" placeholder="e.g. 185" min="50" max="600" step="1">
+          </div>
+          <div class="vital-field">
+            <label><span data-t-key="hba1c_label">HbA1c</span> <span class="v-unit" data-t-key="hba1c_unit">%</span></label>
+            <input type="number" name="hba1c" data-t-placeholder="hba1c_ph" placeholder="e.g. 7.5" min="4" max="20" step="0.1">
+          </div>
+          <div class="vital-field">
+            <label><span data-t-key="hr_label">Heart Rate</span> <span class="v-unit" data-t-key="hr_unit">bpm</span></label>
+            <input type="number" name="hr" data-t-placeholder="hr_ph" placeholder="e.g. 88" min="30" max="200" step="1">
+          </div>
+        </div>
+        <div style="font-size:.72rem; color:var(--muted); margin-top:.7rem;" data-t-key="leave_blank_vitals">Leave blank if not available from recent reports.</div>
+      </div>
+
+      <!-- VITALS CHECKBOXES -->
+      <div class="form-group">
+        <label class="field-label" data-t-key="vitals_body_label">💪 Body & Vitals (check all that apply)</label>
+        <div class="check-grid">
+          <label class="check-card">
+            <input type="checkbox" name="vitals" value="bmi_high">
+            <div class="tick-box"></div>
+            <div class="check-text" data-t-key="vital_bmi">⚖️ BMI ≥ 25 (overweight or above)</div>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" name="vitals" value="high_bp">
+            <div class="tick-box"></div>
+            <div class="check-text" data-t-key="vital_bp">🫀 Blood pressure ≥ 140/90 mmHg</div>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" name="vitals" value="high_hr">
+            <div class="tick-box"></div>
+            <div class="check-text" data-t-key="vital_hr">💓 Resting heart rate > 100 bpm</div>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" name="vitals" value="inactive">
+            <div class="tick-box"></div>
+            <div class="check-text" data-t-key="vital_inactive">🛋️ Physically inactive / sedentary</div>
+          </label>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- SYMPTOMS -->
+      <div class="form-group">
+        <label class="field-label" data-t-key="symptoms_label">🩺 Current Symptoms</label>
+        <div class="check-grid">
+          <label class="check-card">
+            <input type="checkbox" name="symptoms" value="frequent_urination">
+            <div class="tick-box"></div>
+            <div class="check-text" data-t-key="ctrl_sym_urination">🚽 Frequent urination</div>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" name="symptoms" value="excessive_thirst">
+            <div class="tick-box"></div>
+            <div class="check-text" data-t-key="ctrl_sym_thirst">💧 Excessive thirst</div>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" name="symptoms" value="fatigue">
+            <div class="tick-box"></div>
+            <div class="check-text" data-t-key="ctrl_sym_fatigue">😴 Fatigue & weakness</div>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" name="symptoms" value="blurred_vision">
+            <div class="tick-box"></div>
+            <div class="check-text" data-t-key="ctrl_sym_vision">👁️ Blurred vision</div>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" name="symptoms" value="slow_healing">
+            <div class="tick-box"></div>
+            <div class="check-text" data-t-key="ctrl_sym_healing">🩹 Slow wound healing</div>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" name="symptoms" value="tingling">
+            <div class="tick-box"></div>
+            <div class="check-text" data-t-key="ctrl_sym_tingling">⚡ Tingling or numbness</div>
+          </label>
+          <label class="check-card" style="grid-column:1/-1; max-width:49%;">
+            <input type="checkbox" name="symptoms" value="frequent_infections">
+            <div class="tick-box"></div>
+            <div class="check-text" data-t-key="ctrl_sym_infections">🦠 Frequent infections</div>
+          </label>
+        </div>
+      </div>
+
+      <div class="btn-row spaced">
+        <a href="/control-step-1" class="btn btn-ghost" data-t-key="back">← Back</a>
+        <button type="submit" class="btn btn-primary" data-t-key="see_results">See My Results →</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+// Auto-tick vitals checkboxes based on numeric inputs
+document.addEventListener('DOMContentLoaded', function() {
+  const bmiInput = document.querySelector('input[name="bmi_val"]');
+  const bpSys = document.querySelector('input[name="bp_sys"]');
+  const bpDia = document.querySelector('input[name="bp_dia"]');
+  const hr = document.querySelector('input[name="hr"]');
+
+  function autoTick(inputEl, checkboxVal, condition) {
+    if (!inputEl) return;
+    inputEl.addEventListener('input', function() {
+      const val = parseFloat(this.value);
+      const cb = document.querySelector(`input[type="checkbox"][value="${checkboxVal}"]`);
+      if (!cb) return;
+      const card = cb.closest('.check-card');
+      if (condition(val)) {
+        cb.checked = true;
+        card.classList.add('ticked');
+      }
+    });
+  }
+
+  autoTick(bmiInput, 'bmi_high', v => v >= 25);
+  autoTick(hr, 'high_hr', v => v > 100);
+
+  function autoTickBP() {
+    const sys = parseFloat(bpSys ? bpSys.value : 0);
+    const dia = parseFloat(bpDia ? bpDia.value : 0);
+    const cb = document.querySelector('input[type="checkbox"][value="high_bp"]');
+    if (!cb) return;
+    const card = cb.closest('.check-card');
+    if (sys >= 140 || dia >= 90) {
+      cb.checked = true;
+      card.classList.add('ticked');
+    }
+  }
+  if (bpSys) bpSys.addEventListener('input', autoTickBP);
+  if (bpDia) bpDia.addEventListener('input', autoTickBP);
+});
+</script>
+{% endblock %}

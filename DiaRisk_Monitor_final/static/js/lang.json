@@ -1,0 +1,1437 @@
+{
+  "nav_home": {
+    "en": "Home",
+    "hi": "होम",
+    "kn": "ಮನೆ"
+  },
+  "nav_streak": {
+    "en": "My Streak",
+    "hi": "मेरी स्ट्रीक",
+    "kn": "ನನ್ನ ಸ್ಟ್ರೀಕ್"
+  },
+  "nav_challenges": {
+    "en": "Challenges",
+    "hi": "चुनौतियाँ",
+    "kn": "ಸವಾಲುಗಳು"
+  },
+  "nav_login": {
+    "en": "Login",
+    "hi": "लॉगिन",
+    "kn": "ಲಾಗಿನ್"
+  },
+  "nav_signup": {
+    "en": "Sign Up",
+    "hi": "साइन अप",
+    "kn": "ಸೈನ್ ಅಪ್"
+  },
+  "nav_logout": {
+    "en": "Logout",
+    "hi": "लॉगआउट",
+    "kn": "ಲಾಗ್ ಔಟ್"
+  },
+  "nav_account": {
+    "en": "Account",
+    "hi": "खाता",
+    "kn": "ಖಾತೆ"
+  },
+  "disclaimer_bar": {
+    "en": "⚠️ This tool does not provide medical diagnosis or treatment and does not replace professional medical advice.",
+    "hi": "⚠️ यह टूल चिकित्सा निदान या उपचार प्रदान नहीं करता और पेशेवर चिकित्सा सलाह की जगह नहीं लेता।",
+    "kn": "⚠️ ಈ ಸಾಧನ ವೈದ್ಯಕೀಯ ರೋಗನಿರ್ಣಯ ಅಥವಾ ಚಿಕಿತ್ಸೆಯನ್ನು ನೀಡುವುದಿಲ್ಲ ಮತ್ತು ವೃತ್ತಿಪರ ವೈದ್ಯಕೀಯ ಸಲಹೆಯನ್ನು ಬದಲಿಸುವುದಿಲ್ಲ."
+  },
+  "begin_assessment": {
+    "en": "Begin Assessment →",
+    "hi": "मूल्यांकन शुरू करें →",
+    "kn": "ಮೌಲ್ಯಮಾಪನ ಪ್ರಾರಂಭಿಸಿ →"
+  },
+  "next": {
+    "en": "Next →",
+    "hi": "अगला →",
+    "kn": "ಮುಂದೆ →"
+  },
+  "back": {
+    "en": "← Back",
+    "hi": "← वापस",
+    "kn": "← ಹಿಂದೆ"
+  },
+  "submit": {
+    "en": "Submit",
+    "hi": "सबमिट करें",
+    "kn": "ಸಲ್ಲಿಸಿ"
+  },
+  "home": {
+    "en": "↩ Home",
+    "hi": "↩ होम",
+    "kn": "↩ ಮನೆ"
+  },
+  "download_report": {
+    "en": "📄 Download Report",
+    "hi": "📄 रिपोर्ट डाउनलोड करें",
+    "kn": "📄 ವರದಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+  },
+  "risk_score": {
+    "en": "Risk Score",
+    "hi": "जोखिम स्कोर",
+    "kn": "ಅಪಾಯ ಅಂಕ"
+  },
+  "your_risk_score": {
+    "en": "Your Risk Score",
+    "hi": "आपका जोखिम स्कोर",
+    "kn": "ನಿಮ್ಮ ಅಪಾಯ ಅಂಕ"
+  },
+  "risk_category": {
+    "en": "Risk Category",
+    "hi": "जोखिम श्रेणी",
+    "kn": "ಅಪಾಯ ವರ್ಗ"
+  },
+  "diet_advice": {
+    "en": "Dietary Advice",
+    "hi": "आहार सलाह",
+    "kn": "ಆಹಾರ ಸಲಹೆ"
+  },
+  "low_risk": {
+    "en": "Low Risk",
+    "hi": "कम जोखिम",
+    "kn": "ಕಡಿಮೆ ಅಪಾಯ"
+  },
+  "moderate_risk": {
+    "en": "Prediabetic Risk Zone",
+    "hi": "पूर्व-मधुमेह जोखिम क्षेत्र",
+    "kn": "ಪ್ರಿಡಯಾಬಿಟಿಕ್ ಅಪಾಯ ವಲಯ"
+  },
+  "high_risk": {
+    "en": "High Risk — Consult a Doctor",
+    "hi": "उच्च जोखिम — डॉक्टर से परामर्श करें",
+    "kn": "ಹೆಚ್ಚಿನ ಅಪಾಯ — ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ"
+  },
+  "streak_title": {
+    "en": "Maintain Your Streak",
+    "hi": "अपनी स्ट्रीक बनाए रखें",
+    "kn": "ನಿಮ್ಮ ಸ್ಟ್ರೀಕ್ ಕಾಯ್ದುಕೊಳ್ಳಿ"
+  },
+  "current_streak": {
+    "en": "Current Streak",
+    "hi": "वर्तमान स्ट्रीक",
+    "kn": "ಪ್ರಸ್ತುತ ಸ್ಟ್ರೀಕ್"
+  },
+  "best_streak": {
+    "en": "Best Streak",
+    "hi": "सर्वश्रेष्ठ स्ट्रीक",
+    "kn": "ಅತ್ಯುತ್ತಮ ಸ್ಟ್ರೀಕ್"
+  },
+  "this_week": {
+    "en": "This Week",
+    "hi": "इस सप्ताह",
+    "kn": "ಈ ವಾರ"
+  },
+  "checkin_complete": {
+    "en": "Today's check-in complete!",
+    "hi": "आज का चेक-इन पूरा!",
+    "kn": "ಇಂದಿನ ಚೆಕ್-ಇನ್ ಪೂರ್ಣ!"
+  },
+  "checkin_cta": {
+    "en": "✓ Complete Check-In & Keep Streak",
+    "hi": "✓ चेक-इन पूरा करें और स्ट्रीक बनाए रखें",
+    "kn": "✓ ಚೆಕ್-ಇನ್ ಪೂರ್ಣಗೊಳಿಸಿ ಮತ್ತು ಸ್ಟ್ರೀಕ್ ಉಳಿಸಿ"
+  },
+  "sleep_hours": {
+    "en": "😴 Sleep Hours",
+    "hi": "😴 नींद के घंटे",
+    "kn": "😴 ನಿದ್ರೆಯ ಘಂಟೆಗಳು"
+  },
+  "activity": {
+    "en": "🚶 Steps / Activity (mins)",
+    "hi": "🚶 कदम / गतिविधि (मिनट)",
+    "kn": "🚶 ಹೆಜ್ಜೆಗಳು / ಚಟುವಟಿಕೆ (ನಿಮಿಷ)"
+  },
+  "diet_adherence": {
+    "en": "🥗 Diet Adherence",
+    "hi": "🥗 आहार अनुपालन",
+    "kn": "🥗 ಆಹಾರ ಪಾಲನೆ"
+  },
+  "mood": {
+    "en": "😊 Mood / Stress Level",
+    "hi": "😊 मनोदशा / तनाव स्तर",
+    "kn": "😊 ಮನಸ್ಥಿತಿ / ಒತ್ತಡ ಮಟ್ಟ"
+  },
+  "glucose_check": {
+    "en": "🩸 Glucose Check Done Today?",
+    "hi": "🩸 आज ग्लूकोज जांच हुई?",
+    "kn": "🩸 ಇಂದು ಗ್ಲೂಕೋಸ್ ಪರೀಕ್ಷೆ ಆಯಿತೇ?"
+  },
+  "login_title": {
+    "en": "Welcome Back",
+    "hi": "वापसी पर स्वागत है",
+    "kn": "ಮತ್ತೆ ಸ್ವಾಗತ"
+  },
+  "signup_title": {
+    "en": "Create Account",
+    "hi": "खाता बनाएं",
+    "kn": "ಖಾತೆ ರಚಿಸಿ"
+  },
+  "email": {
+    "en": "Email",
+    "hi": "ईमेल",
+    "kn": "ಇಮೇಲ್"
+  },
+  "password": {
+    "en": "Password",
+    "hi": "पासवर्ड",
+    "kn": "ಪಾಸ್‌ವರ್ಡ್"
+  },
+  "name_label": {
+    "en": "Full Name",
+    "hi": "पूरा नाम",
+    "kn": "ಪೂರ್ಣ ಹೆಸರು"
+  },
+  "login_btn": {
+    "en": "Login",
+    "hi": "लॉगिन",
+    "kn": "ಲಾಗಿನ್"
+  },
+  "signup_btn": {
+    "en": "Create Account",
+    "hi": "खाता बनाएं",
+    "kn": "ಖಾತೆ ರಚಿಸಿ"
+  },
+  "no_account": {
+    "en": "Don't have an account?",
+    "hi": "खाता नहीं है?",
+    "kn": "ಖಾತೆ ಇಲ್ಲವೇ?"
+  },
+  "have_account": {
+    "en": "Already have an account?",
+    "hi": "पहले से खाता है?",
+    "kn": "ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?"
+  },
+  "login_optional": {
+    "en": "Login is optional — you can use the app without an account.",
+    "hi": "लॉगिन वैकल्पिक है — आप बिना खाते के ऐप उपयोग कर सकते हैं।",
+    "kn": "ಲಾಗಿನ್ ಐಚ್ಛಿಕ — ನೀವು ಖಾತೆ ಇಲ್ಲದೆ ಅಪ್ ಬಳಸಬಹುದು."
+  },
+  "streak_login_prompt": {
+    "en": "🔒 Log in to save your streak across sessions",
+    "hi": "🔒 अपनी स्ट्रीक सहेजने के लिए लॉग इन करें",
+    "kn": "🔒 ನಿಮ್ಮ ಸ್ಟ್ರೀಕ್ ಉಳಿಸಲು ಲಾಗಿನ್ ಮಾಡಿ"
+  },
+  "challenges_title": {
+    "en": "🎮 Health Challenges",
+    "hi": "🎮 स्वास्थ्य चुनौतियाँ",
+    "kn": "🎮 ಆರೋಗ್ಯ ಸವಾಲುಗಳು"
+  },
+  "join": {
+    "en": "Join",
+    "hi": "शामिल हों",
+    "kn": "ಸೇರಿ"
+  },
+  "active": {
+    "en": "Active",
+    "hi": "सक्रिय",
+    "kn": "ಸಕ್ರಿಯ"
+  },
+  "view_all": {
+    "en": "View All →",
+    "hi": "सभी देखें →",
+    "kn": "ಎಲ್ಲಾ ನೋಡಿ →"
+  },
+  "report_title": {
+    "en": "Your Health Report",
+    "hi": "आपकी स्वास्थ्य रिपोर्ट",
+    "kn": "ನಿಮ್ಮ ಆರೋಗ್ಯ ವರದಿ"
+  },
+  "ai_estimation": {
+    "en": "AI Pre-Lab Estimation",
+    "hi": "AI प्री-लैब अनुमान",
+    "kn": "AI ಪ್ರಿ-ಲ್ಯಾಬ್ ಅಂದಾಜು"
+  },
+  "micro_actions": {
+    "en": "Suggested Actions",
+    "hi": "सुझाए गए कार्य",
+    "kn": "ಸೂಚಿಸಿದ ಕ್ರಿಯೆಗಳು"
+  },
+  "patient": {
+    "en": "Patient",
+    "hi": "रोगी",
+    "kn": "ರೋಗಿ"
+  },
+  "caregiver": {
+    "en": "Guardian / Caregiver",
+    "hi": "अभिभावक / देखभालकर्ता",
+    "kn": "ಪೋಷಕ / ಆರೈಕೆದಾರ"
+  },
+  "diagnosed_yes": {
+    "en": "✅ Yes — Assess my diabetes control",
+    "hi": "✅ हाँ — मेरे मधुमेह नियंत्रण का आकलन करें",
+    "kn": "✅ ಹೌದು — ನನ್ನ ಮಧುಮೇಹ ನಿಯಂತ್ರಣ ಮೌಲ್ಯಮಾಪನ"
+  },
+  "diagnosed_no": {
+    "en": "❌ No — Check my diabetes risk",
+    "hi": "❌ नहीं — मेरा मधुमेह जोखिम जांचें",
+    "kn": "❌ ಇಲ್ಲ — ನನ್ನ ಮಧುಮೇಹ ಅಪಾಯ ಪರಿಶೀಲಿಸಿ"
+  },
+  "dashboard_subtitle": {
+    "en": "Your health at a glance",
+    "hi": "आपका स्वास्थ्य एक नज़र में",
+    "kn": "ನಿಮ್ಮ ಆರೋಗ್ಯ ಒಂದು ನೋಟದಲ್ಲಿ"
+  },
+  "latest_assessment": {
+    "en": "Latest Assessment",
+    "hi": "नवीनतम मूल्यांकन",
+    "kn": "ಇತ್ತೀಚಿನ ಮೌಲ್ಯಮಾಪನ"
+  },
+  "active_challenges": {
+    "en": "Active Challenges",
+    "hi": "सक्रिय चुनौतियाँ",
+    "kn": "ಸಕ್ರಿಯ ಸವಾಲುಗಳು"
+  },
+  "checkin_btn": {
+    "en": "Check In Today →",
+    "hi": "आज चेक-इन करें →",
+    "kn": "ಇಂದು ಚೆಕ್ ಇನ್ ಮಾಡಿ →"
+  },
+  "challenges_sub": {
+    "en": "Choose a challenge that fits your goal · No penalties · Progress at your own pace",
+    "hi": "अपने लक्ष्य के अनुसार चुनौती चुनें · कोई दंड नहीं · अपनी गति से आगे बढ़ें",
+    "kn": "ನಿಮ್ಮ ಗುರಿಗೆ ತಕ್ಕ ಸವಾಲು ಆರಿಸಿ · ಯಾವುದೇ ದಂಡ ಇಲ್ಲ · ನಿಮ್ಮ ವೇಗದಲ್ಲಿ ಮುಂದುವರಿಯಿರಿ"
+  },
+  "available_challenges": {
+    "en": "Available Challenges",
+    "hi": "उपलब्ध चुनौतियाँ",
+    "kn": "ಲಭ್ಯವಿರುವ ಸವಾಲುಗಳು"
+  },
+  "join_btn": {
+    "en": "Join →",
+    "hi": "शामिल हों →",
+    "kn": "ಸೇರಿ →"
+  },
+  "your_active_challenges": {
+    "en": "Your Active Challenges",
+    "hi": "आपकी सक्रिय चुनौतियाँ",
+    "kn": "ನಿಮ್ಮ ಸಕ್ರಿಯ ಸವಾಲುಗಳು"
+  },
+  "mark_complete_btn": {
+    "en": "✔ I completed today's goal",
+    "hi": "✔ मैंने आज का लक्ष्य पूरा किया",
+    "kn": "✔ ನಾನು ಇಂದಿನ ಗುರಿ ಮುಗಿಸಿದೆ"
+  },
+  "today_goal_done": {
+    "en": "✅ Today's goal marked! Come back tomorrow.",
+    "hi": "✅ आज का लक्ष्य चिह्नित किया! कल वापस आएं।",
+    "kn": "✅ ಇಂದಿನ ಗುರಿ ಗುರುತಿಸಲಾಗಿದೆ! ನಾಳೆ ಮರಳಿ ಬನ್ನಿ."
+  },
+  "assessment_complete": {
+    "en": "Risk Assessment Complete",
+    "hi": "जोखिम मूल्यांकन पूर्ण",
+    "kn": "ಅಪಾಯ ಮೌಲ್ಯಮಾಪನ ಪೂರ್ಣ"
+  },
+  "results_for": {
+    "en": "Results for",
+    "hi": "के लिए परिणाम",
+    "kn": "ಫಲಿತಾಂಶಗಳು"
+  },
+  "score_basis": {
+    "en": "Based on ML-derived clinical risk factors and reported symptoms",
+    "hi": "ML-आधारित नैदानिक जोखिम कारकों और रिपोर्ट किए गए लक्षणों पर आधारित",
+    "kn": "ML-ಆಧಾರಿತ ಕ್ಲಿನಿಕಲ್ ಅಪಾಯ ಅಂಶಗಳು ಮತ್ತು ರೋಗಲಕ್ಷಣಗಳ ಆಧಾರದ ಮೇಲೆ"
+  },
+  "consult_mandatory_title": {
+    "en": "Doctor Consultation Recommended",
+    "hi": "डॉक्टर से परामर्श अनुशंसित",
+    "kn": "ವೈದ್ಯರ ಸಲಹೆ ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ"
+  },
+  "consult_mandatory_msg": {
+    "en": "Please consult a qualified doctor within 2 days for proper medical evaluation.",
+    "hi": "उचित चिकित्सा मूल्यांकन के लिए 2 दिनों के भीतर एक योग्य डॉक्टर से परामर्श करें।",
+    "kn": "ಸರಿಯಾದ ವೈದ್ಯಕೀಯ ಮೌಲ್ಯಮಾಪನಕ್ಕಾಗಿ 2 ದಿನಗಳಲ್ಲಿ ಅರ್ಹ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ."
+  },
+  "consult_urgent": {
+    "en": "⚠ Elevated risk detected — prioritise your appointment.",
+    "hi": "⚠ उच्च जोखिम पाया गया — तुरंत अपॉइंटमेंट लें।",
+    "kn": "⚠ ಹೆಚ್ಚಿನ ಅಪಾಯ ಪತ್ತೆಯಾಗಿದೆ — ತಕ್ಷಣ ಅಪಾಯಿಂಟ್ಮೆಂಟ್ ತೆಗೆದುಕೊಳ್ಳಿ."
+  },
+  "risk_factors_symptoms": {
+    "en": "Your Risk Factors & Symptoms",
+    "hi": "आपके जोखिम कारक और लक्षण",
+    "kn": "ನಿಮ್ಮ ಅಪಾಯ ಅಂಶಗಳು ಮತ್ತು ರೋಗಲಕ್ಷಣಗಳು"
+  },
+  "risk_factors_tab": {
+    "en": "Risk Factors",
+    "hi": "जोखिम कारक",
+    "kn": "ಅಪಾಯ ಅಂಶಗಳು"
+  },
+  "symptoms_tab": {
+    "en": "Symptoms",
+    "hi": "लक्षण",
+    "kn": "ರೋಗಲಕ್ಷಣಗಳು"
+  },
+  "ai_disclaimer": {
+    "en": "⚠️ This is NOT a diagnosis. Based on lifestyle factors only. Lab tests required.",
+    "hi": "⚠️ यह निदान नहीं है। केवल जीवनशैली कारकों पर आधारित। लैब परीक्षण आवश्यक।",
+    "kn": "⚠️ ಇದು ರೋಗನಿರ್ಣಯ ಅಲ್ಲ. ಜೀವನಶೈಲಿ ಅಂಶಗಳ ಆಧಾರದ ಮೇಲೆ ಮಾತ್ರ. ಲ್ಯಾಬ್ ಪರೀಕ್ಷೆಗಳು ಅಗತ್ಯ."
+  },
+  "ai_lifestyle_tendency": {
+    "en": "Lifestyle Tendency:",
+    "hi": "जीवनशैली प्रवृत्ति:",
+    "kn": "ಜೀವನಶೈಲಿ ಪ್ರವೃತ್ತಿ:"
+  },
+  "food_guidance_title": {
+    "en": "🍽 Food Guidance",
+    "hi": "🍽 खाद्य मार्गदर्शन",
+    "kn": "🍽 ಆಹಾರ ಮಾರ್ಗದರ್ಶನ"
+  },
+  "foods_to_eat": {
+    "en": "✅ Foods to Eat",
+    "hi": "✅ खाने योग्य खाद्य पदार्थ",
+    "kn": "✅ ತಿನ್ನಬಹುದಾದ ಆಹಾರಗಳು"
+  },
+  "foods_to_avoid": {
+    "en": "❌ Foods to Avoid",
+    "hi": "❌ परहेज करने योग्य खाद्य पदार्थ",
+    "kn": "❌ ತಪ್ಪಿಸಬೇಕಾದ ಆಹಾರಗಳು"
+  },
+  "food_whole_grains": {
+    "en": "Whole grains — millets, brown rice, oats",
+    "hi": "साबुत अनाज — बाजरा, भूरा चावल, जई",
+    "kn": "ಧಾನ್ಯಗಳು — ರಾಗಿ, ಕಂದು ಅಕ್ಕಿ, ಓಟ್ಸ್"
+  },
+  "food_leafy_veg": {
+    "en": "Green leafy vegetables",
+    "hi": "हरी पत्तेदार सब्जियां",
+    "kn": "ಹಸಿರು ಸೊಪ್ಪಿನ ತರಕಾರಿಗಳು"
+  },
+  "food_nonstarchy_veg": {
+    "en": "Non-starchy vegetables",
+    "hi": "गैर-स्टार्ची सब्जियां",
+    "kn": "ಸ್ಟಾರ್ಚ್ ರಹಿತ ತರಕಾರಿಗಳು"
+  },
+  "food_pulses": {
+    "en": "Pulses and legumes",
+    "hi": "दालें और फलियां",
+    "kn": "ಬೇಳೆಕಾಳುಗಳು ಮತ್ತು ದ್ವಿದಳ ಧಾನ್ಯಗಳು"
+  },
+  "food_lean_protein": {
+    "en": "Lean proteins — dal, eggs, fish",
+    "hi": "दुबला प्रोटीन — दाल, अंडे, मछली",
+    "kn": "ಕಡಿಮೆ ಕೊಬ್ಬಿನ ಪ್ರೋಟೀನ್ — ದಾಲ್, ಮೊಟ್ಟೆ, ಮೀನು"
+  },
+  "food_nuts": {
+    "en": "Nuts and seeds (limited quantity)",
+    "hi": "मेवे और बीज (सीमित मात्रा)",
+    "kn": "ಬೀಜಗಳು ಮತ್ತು ಕಾಳುಗಳು (ಸೀಮಿತ ಪ್ರಮಾಣ)"
+  },
+  "food_low_gi_fruits": {
+    "en": "Low-GI fruits — apple, guava, berries",
+    "hi": "कम जीआई फल — सेब, अमरूद, जामुन",
+    "kn": "ಕಡಿಮೆ GI ಹಣ್ಣುಗಳು — ಸೇಬು, ಪೇರಲ, ಬೆರಿಗಳು"
+  },
+  "food_water": {
+    "en": "Plenty of water (8+ glasses/day)",
+    "hi": "खूब पानी (8+ गिलास/दिन)",
+    "kn": "ಸಾಕಷ್ಟು ನೀರು (8+ ಗ್ಲಾಸ್/ದಿನ)"
+  },
+  "avoid_sugar": {
+    "en": "Refined sugar and sweets",
+    "hi": "परिष्कृत चीनी और मिठाइयां",
+    "kn": "ಸಂಸ್ಕರಿಸಿದ ಸಕ್ಕರೆ ಮತ್ತು ಸಿಹಿತಿಂಡಿಗಳು"
+  },
+  "avoid_ssb": {
+    "en": "Sugar-sweetened beverages",
+    "hi": "शर्करा-मीठे पेय",
+    "kn": "ಸಕ್ಕರೆ ಸೇರಿಸಿದ ಪಾನೀಯಗಳು"
+  },
+  "avoid_white_rice": {
+    "en": "White rice and refined flour (maida)",
+    "hi": "सफेद चावल और मैदा",
+    "kn": "ಬಿಳಿ ಅಕ್ಕಿ ಮತ್ತು ಮೈದಾ"
+  },
+  "avoid_bakery": {
+    "en": "Bakery items and packaged snacks",
+    "hi": "बेकरी उत्पाद और पैकेज्ड स्नैक्स",
+    "kn": "ಬೇಕರಿ ಉತ್ಪನ್ನಗಳು ಮತ್ತು ಪ್ಯಾಕ್ ಮಾಡಿದ ತಿಂಡಿಗಳು"
+  },
+  "avoid_fried": {
+    "en": "Fried and oily foods",
+    "hi": "तले हुए और तैलीय खाद्य पदार्थ",
+    "kn": "ಕರಿದ ಮತ್ತು ಎಣ್ಣೆ ಆಹಾರಗಳು"
+  },
+  "avoid_processed": {
+    "en": "Processed foods",
+    "hi": "प्रसंस्कृत खाद्य पदार्थ",
+    "kn": "ಸಂಸ್ಕರಿಸಿದ ಆಹಾರಗಳು"
+  },
+  "avoid_high_sugar_fruits": {
+    "en": "High-sugar fruits in excess",
+    "hi": "अत्यधिक मीठे फल अधिक मात्रा में",
+    "kn": "ಹೆಚ್ಚು ಸಕ್ಕರೆ ಇರುವ ಹಣ್ಣುಗಳು ಅಧಿಕ ಪ್ರಮಾಣದಲ್ಲಿ"
+  },
+  "educational_videos": {
+    "en": "Educational Videos",
+    "hi": "शैक्षिक वीडियो",
+    "kn": "ಶೈಕ್ಷಣಿಕ ವಿಡಿಯೋಗಳು"
+  },
+  "video_understanding_diabetes": {
+    "en": "Understanding Diabetes",
+    "hi": "मधुमेह को समझना",
+    "kn": "ಮಧುಮೇಹ ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವುದು"
+  },
+  "video_lifestyle": {
+    "en": "Lifestyle Changes to Prevent Diabetes",
+    "hi": "मधुमेह रोकने के लिए जीवनशैली परिवर्तन",
+    "kn": "ಮಧುಮೇಹ ತಡೆಗಟ್ಟಲು ಜೀವನಶೈಲಿ ಬದಲಾವಣೆಗಳು"
+  },
+  "medical_disclaimer_title": {
+    "en": "Medical Disclaimer:",
+    "hi": "चिकित्सा अस्वीकरण:",
+    "kn": "ವೈದ್ಯಕೀಯ ಹಕ್ಕು ನಿರಾಕರಣೆ:"
+  },
+  "medical_disclaimer_text": {
+    "en": "This tool does not provide medical diagnosis or treatment. Results are for educational awareness only. Always consult a qualified healthcare professional.",
+    "hi": "यह उपकरण चिकित्सा निदान या उपचार प्रदान नहीं करता। परिणाम केवल शैक्षिक जागरूकता के लिए हैं। हमेशा एक योग्य स्वास्थ्य पेशेवर से परामर्श लें।",
+    "kn": "ಈ ಉಪಕರಣವು ವೈದ್ಯಕೀಯ ರೋಗನಿರ್ಣಯ ಅಥವಾ ಚಿಕಿತ್ಸೆ ಒದಗಿಸುವುದಿಲ್ಲ. ಫಲಿತಾಂಶಗಳು ಶೈಕ್ಷಣಿಕ ಜಾಗೃತಿಗಾಗಿ ಮಾತ್ರ. ಯಾವಾಗಲೂ ಅರ್ಹ ಆರೋಗ್ಯ ವೃತ್ತಿಪರರನ್ನು ಸಂಪರ್ಕಿಸಿ."
+  },
+  "start_over": {
+    "en": "↩ Start Over",
+    "hi": "↩ नए सिरे से शुरू करें",
+    "kn": "↩ ಮೊದಲಿಗೆ ಹಿಂತಿರುಗಿ"
+  },
+  "maintain_streak": {
+    "en": "🔥 Maintain Streak",
+    "hi": "🔥 स्ट्रीक बनाए रखें",
+    "kn": "🔥 ಸ್ಟ್ರೀಕ್ ಕಾಯ್ದುಕೊಳ್ಳಿ"
+  },
+  "symptoms_check": {
+    "en": "Symptoms",
+    "hi": "लक्षण",
+    "kn": "ರೋಗಲಕ್ಷಣಗಳು"
+  },
+  "symptoms_sub": {
+    "en": "Has the patient experienced any of these?",
+    "hi": "क्या रोगी ने इनमें से कोई लक्षण अनुभव किया?",
+    "kn": "ರೋಗಿಗೆ ಈ ಯಾವುದಾದರೂ ಲಕ್ಷಣಗಳಿವೆಯೇ?"
+  },
+  "sym_urination": {
+    "en": "🚽 Frequent urination (especially at night)",
+    "hi": "🚽 बार-बार पेशाब (विशेषतः रात में)",
+    "kn": "🚽 ಆಗಾಗ್ಗೆ ಮೂತ್ರ ವಿಸರ್ಜನೆ (ರಾತ್ರಿ ವಿಶೇಷವಾಗಿ)"
+  },
+  "sym_thirst": {
+    "en": "💧 Excessive or unusual thirst",
+    "hi": "💧 अत्यधिक या असामान्य प्यास",
+    "kn": "💧 ಅತಿಯಾದ ಅಥವಾ ಅಸಾಮಾನ್ಯ ಬಾಯಾರಿಕೆ"
+  },
+  "sym_hunger": {
+    "en": "🍽️ Increased hunger even after eating",
+    "hi": "🍽️ खाने के बाद भी बढ़ी हुई भूख",
+    "kn": "🍽️ ತಿಂದ ನಂತರವೂ ಹೆಚ್ಚಿದ ಹಸಿವು"
+  },
+  "sym_fatigue": {
+    "en": "😴 Persistent fatigue or low energy",
+    "hi": "😴 लगातार थकान या कम ऊर्जा",
+    "kn": "😴 ನಿರಂತರ ಆಯಾಸ ಅಥವಾ ಕಡಿಮೆ ಶಕ್ತಿ"
+  },
+  "sym_vision": {
+    "en": "👁️ Blurred or hazy vision",
+    "hi": "👁️ धुंधली या अस्पष्ट दृष्टि",
+    "kn": "👁️ ಮಬ್ಬು ಅಥವಾ ಅಸ್ಪಷ್ಟ ದೃಷ್ಟಿ"
+  },
+  "sym_healing": {
+    "en": "🩹 Slow healing wounds or cuts",
+    "hi": "🩹 घाव या कट जल्दी न भरना",
+    "kn": "🩹 ಗಾಯಗಳು ನಿಧಾನವಾಗಿ ವಾಸಿಯಾಗುವುದು"
+  },
+  "sym_tingling": {
+    "en": "⚡ Tingling or numbness (hands/feet)",
+    "hi": "⚡ झुनझुनी या सुन्नपन (हाथ/पैर)",
+    "kn": "⚡ ಮಿಣಮಿಣ ಅಥವಾ ಮರಗಟ್ಟುವಿಕೆ (ಕೈ/ಕಾಲು)"
+  },
+  "see_results": {
+    "en": "See My Results →",
+    "hi": "मेरे परिणाम देखें →",
+    "kn": "ನನ್ನ ಫಲಿತಾಂಶಗಳನ್ನು ನೋಡಿ →"
+  },
+  "glucose_history": {
+    "en": "Glucose Readings & History",
+    "hi": "ग्लूकोज रीडिंग और इतिहास",
+    "kn": "ಗ್ಲೂಕೋಸ್ ರೀಡಿಂಗ್ ಮತ್ತು ಇತಿಹಾಸ"
+  },
+  "glucose_sub": {
+    "en": "Enter values from your most recent lab reports or prescription",
+    "hi": "अपने नवीनतम लैब रिपोर्ट या नुस्खे से मान दर्ज करें",
+    "kn": "ನಿಮ್ಮ ಇತ್ತೀಚಿನ ಲ್ಯಾಬ್ ವರದಿ ಅಥವಾ ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್‌ನಿಂದ ಮೌಲ್ಯಗಳನ್ನು ನಮೂದಿಸಿ"
+  },
+  "glucose_label": {
+    "en": "🩸 Blood Glucose Levels (mg/dL)",
+    "hi": "🩸 रक्त शर्करा स्तर (mg/dL)",
+    "kn": "🩸 ರಕ್ತ ಸಕ್ಕರೆ ಮಟ್ಟ (mg/dL)"
+  },
+  "fbs_label": {
+    "en": "Fasting (FBS)",
+    "hi": "उपवास (FBS)",
+    "kn": "ಉಪವಾಸ (FBS)"
+  },
+  "ppbs_label": {
+    "en": "Post-Meal (PPBS)",
+    "hi": "भोजन के बाद (PPBS)",
+    "kn": "ಊಟದ ನಂತರ (PPBS)"
+  },
+  "rbs_label": {
+    "en": "Random (RBS)",
+    "hi": "यादृच्छिक (RBS)",
+    "kn": "ಯಾದೃಚ್ಛಿಕ (RBS)"
+  },
+  "glucose_hint": {
+    "en": "Leave blank if you don't have a particular reading.",
+    "hi": "यदि आपके पास कोई विशेष रीडिंग नहीं है तो खाली छोड़ें।",
+    "kn": "ನಿರ್ದಿಷ್ಟ ರೀಡಿಂಗ್ ಇಲ್ಲದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ."
+  },
+  "freq_label": {
+    "en": "📅 How often does the patient test their blood glucose?",
+    "hi": "📅 रोगी कितनी बार रक्त शर्करा परीक्षण करता है?",
+    "kn": "📅 ರೋಗಿಯು ರಕ್ತ ಸಕ್ಕರೆ ಎಷ್ಟು ಬಾರಿ ಪರೀಕ್ಷಿಸುತ್ತಾರೆ?"
+  },
+  "freq_regular": {
+    "en": "Regular",
+    "hi": "नियमित",
+    "kn": "ನಿಯಮಿತ"
+  },
+  "freq_regular_sub": {
+    "en": "Tests as recommended by doctor",
+    "hi": "डॉक्टर की सलाह के अनुसार परीक्षण",
+    "kn": "ವೈದ್ಯರ ಶಿಫಾರಸಿನಂತೆ ಪರೀಕ್ಷೆ"
+  },
+  "freq_irregular": {
+    "en": "Irregular",
+    "hi": "अनियमित",
+    "kn": "ಅನಿಯಮಿತ"
+  },
+  "freq_irregular_sub": {
+    "en": "Sometimes misses testing",
+    "hi": "कभी-कभी परीक्षण छोड़ देता है",
+    "kn": "ಕೆಲವೊಮ್ಮೆ ಪರೀಕ್ಷೆ ತಪ್ಪಿಸಿಕೊಳ್ಳುತ್ತಾರೆ"
+  },
+  "freq_rare": {
+    "en": "Rare / Never",
+    "hi": "दुर्लभ / कभी नहीं",
+    "kn": "ವಿರಳ / ಎಂದಿಗೂ ಇಲ್ಲ"
+  },
+  "freq_rare_sub": {
+    "en": "Rarely or never monitors glucose",
+    "hi": "शायद ही कभी या कभी नहीं ग्लूकोज की निगरानी करता है",
+    "kn": "ಅಪರೂಪವಾಗಿ ಅಥವಾ ಎಂದಿಗೂ ಗ್ಲೂಕೋಸ್ ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡುವುದಿಲ್ಲ"
+  },
+  "duration_label": {
+    "en": "⏳ How long has the patient had diabetes?",
+    "hi": "⏳ रोगी को मधुमेह कितने समय से है?",
+    "kn": "⏳ ರೋಗಿಗೆ ಮಧುಮೇಹ ಎಷ್ಟು ಕಾಲದಿಂದ ಇದೆ?"
+  },
+  "dur_lt1": {
+    "en": "Less than 1 year",
+    "hi": "1 साल से कम",
+    "kn": "1 ವರ್ಷಕ್ಕಿಂತ ಕಡಿಮೆ"
+  },
+  "dur_1to2": {
+    "en": "1 – 2 years",
+    "hi": "1 – 2 साल",
+    "kn": "1 – 2 ವರ್ಷಗಳು"
+  },
+  "dur_3to4": {
+    "en": "3 – 4 years",
+    "hi": "3 – 4 साल",
+    "kn": "3 – 4 ವರ್ಷಗಳು"
+  },
+  "dur_5": {
+    "en": "5 years",
+    "hi": "5 साल",
+    "kn": "5 ವರ್ಷಗಳು"
+  },
+  "dur_gt5": {
+    "en": "More than 5 years",
+    "hi": "5 साल से अधिक",
+    "kn": "5 ವರ್ಷಕ್ಕಿಂತ ಹೆಚ್ಚು"
+  },
+  "emergency_label": {
+    "en": "🚨 Emergency Screening",
+    "hi": "🚨 आपातकालीन जांच",
+    "kn": "🚨 ತುರ್ತು ತಪಾಸಣೆ"
+  },
+  "emergency_q": {
+    "en": "Does the patient have a fruity or acetone-like breath odour?",
+    "hi": "क्या रोगी की सांस में फलों जैसी या एसीटोन जैसी गंध है?",
+    "kn": "ರೋಗಿಯ ಉಸಿರಿನಲ್ಲಿ ಹಣ್ಣಿನ ಅಥವಾ ಅಸಿಟೋನ್ ತರಹದ ವಾಸನೆ ಇದೆಯೇ?"
+  },
+  "emergency_no": {
+    "en": "No",
+    "hi": "नहीं",
+    "kn": "ಇಲ್ಲ"
+  },
+  "emergency_yes": {
+    "en": "⚠️ Yes — fruity / acetone breath present",
+    "hi": "⚠️ हाँ — फलों / एसीटोन की सांस मौजूद",
+    "kn": "⚠️ ಹೌದು — ಹಣ್ಣಿನ / ಅಸಿಟೋನ್ ಉಸಿರು ಇದೆ"
+  },
+  "next_vitals": {
+    "en": "Next: Vitals & Symptoms →",
+    "hi": "अगला: महत्वपूर्ण संकेत और लक्षण →",
+    "kn": "ಮುಂದೆ: ವೈಟಲ್ಸ್ ಮತ್ತು ರೋಗಲಕ್ಷಣಗಳು →"
+  },
+  "vitals_symptoms": {
+    "en": "Vitals & Numeric Readings",
+    "hi": "महत्वपूर्ण संकेत और संख्यात्मक रीडिंग",
+    "kn": "ವೈಟಲ್ ಸಂಕೇತಗಳು ಮತ್ತು ಸಂಖ್ಯಾತ್ಮಕ ರೀಡಿಂಗ್‌ಗಳು"
+  },
+  "vitals_sub": {
+    "en": "Enter values from recent reports and select all symptoms that apply",
+    "hi": "हाल की रिपोर्ट से मान दर्ज करें और सभी लागू लक्षण चुनें",
+    "kn": "ಇತ್ತೀಚಿನ ವರದಿಗಳಿಂದ ಮೌಲ್ಯಗಳನ್ನು ನಮೂದಿಸಿ ಮತ್ತು ಎಲ್ಲಾ ಅನ್ವಯವಾಗುವ ರೋಗಲಕ್ಷಣಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ"
+  },
+  "vitals_body_label": {
+    "en": "💪 Body & Vitals (check all that apply)",
+    "hi": "💪 शरीर और महत्वपूर्ण संकेत (सभी लागू चुनें)",
+    "kn": "💪 ದೇಹ ಮತ್ತು ವೈಟಲ್ಸ್ (ಅನ್ವಯವಾಗುವ ಎಲ್ಲವನ್ನೂ ಗುರುತಿಸಿ)"
+  },
+  "vital_bmi": {
+    "en": "⚖️ BMI ≥ 25 (overweight or above)",
+    "hi": "⚖️ BMI ≥ 25 (अधिक वजन या ऊपर)",
+    "kn": "⚖️ BMI ≥ 25 (ಅಧಿಕ ತೂಕ ಅಥವಾ ಹೆಚ್ಚು)"
+  },
+  "vital_bp": {
+    "en": "🫀 Blood pressure ≥ 140/90 mmHg",
+    "hi": "🫀 रक्तचाप ≥ 140/90 mmHg",
+    "kn": "🫀 ರಕ್ತದೊತ್ತಡ ≥ 140/90 mmHg"
+  },
+  "vital_hr": {
+    "en": "💓 Resting heart rate > 100 bpm",
+    "hi": "💓 आराम की हृदय गति > 100 bpm",
+    "kn": "💓 ವಿಶ್ರಾಂತಿ ಹೃದಯ ಬಡಿತ > 100 bpm"
+  },
+  "vital_inactive": {
+    "en": "🛋️ Physically inactive / sedentary",
+    "hi": "🛋️ शारीरिक रूप से निष्क्रिय / बैठे रहना",
+    "kn": "🛋️ ದೈಹಿಕವಾಗಿ ನಿಷ್ಕ್ರಿಯ / ಕುಳಿತಿರುವ ಜೀವನಶೈಲಿ"
+  },
+  "vitals_numeric_title": {
+    "en": "📋 Vital Signs from Medical Reports",
+    "hi": "📋 चिकित्सा रिपोर्ट से महत्वपूर्ण संकेत",
+    "kn": "📋 ವೈದ್ಯಕೀಯ ವರದಿಗಳಿಂದ ವೈಟಲ್ ಸಂಕೇತಗಳು"
+  },
+  "bmi_label": {
+    "en": "BMI",
+    "hi": "BMI",
+    "kn": "BMI"
+  },
+  "bp_sys_label": {
+    "en": "BP Systolic",
+    "hi": "BP सिस्टोलिक",
+    "kn": "BP ಸಿಸ್ಟೊಲಿಕ್"
+  },
+  "bp_dia_label": {
+    "en": "BP Diastolic",
+    "hi": "BP डायस्टोलिक",
+    "kn": "BP ಡಯಾಸ್ಟೊಲಿಕ್"
+  },
+  "hr_label": {
+    "en": "Heart Rate",
+    "hi": "हृदय गति",
+    "kn": "ಹೃದಯ ಬಡಿತ"
+  },
+  "hba1c_label": {
+    "en": "HbA1c",
+    "hi": "HbA1c",
+    "kn": "HbA1c"
+  },
+  "symptoms_label": {
+    "en": "🩺 Current Symptoms",
+    "hi": "🩺 वर्तमान लक्षण",
+    "kn": "🩺 ಪ್ರಸ್ತುತ ರೋಗಲಕ್ಷಣಗಳು"
+  },
+  "ctrl_sym_urination": {
+    "en": "🚽 Frequent urination",
+    "hi": "🚽 बार-बार पेशाब",
+    "kn": "🚽 ಆಗಾಗ್ಗೆ ಮೂತ್ರ ವಿಸರ್ಜನೆ"
+  },
+  "ctrl_sym_thirst": {
+    "en": "💧 Excessive thirst",
+    "hi": "💧 अत्यधिक प्यास",
+    "kn": "💧 ಅತಿಯಾದ ಬಾಯಾರಿಕೆ"
+  },
+  "ctrl_sym_fatigue": {
+    "en": "😴 Fatigue & weakness",
+    "hi": "😴 थकान और कमजोरी",
+    "kn": "😴 ಆಯಾಸ ಮತ್ತು ದೌರ್ಬಲ್ಯ"
+  },
+  "ctrl_sym_vision": {
+    "en": "👁️ Blurred vision",
+    "hi": "👁️ धुंधली दृष्टि",
+    "kn": "👁️ ಮಬ್ಬು ದೃಷ್ಟಿ"
+  },
+  "ctrl_sym_healing": {
+    "en": "🩹 Slow wound healing",
+    "hi": "🩹 घाव धीरे ठीक होना",
+    "kn": "🩹 ಗಾಯ ನಿಧಾನವಾಗಿ ವಾಸಿಯಾಗುವುದು"
+  },
+  "ctrl_sym_tingling": {
+    "en": "⚡ Tingling or numbness",
+    "hi": "⚡ झुनझुनी या सुन्नपन",
+    "kn": "⚡ ಮಿಣಮಿಣ ಅಥವಾ ಮರಗಟ್ಟುವಿಕೆ"
+  },
+  "ctrl_sym_infections": {
+    "en": "🦠 Frequent infections",
+    "hi": "🦠 बार-बार संक्रमण",
+    "kn": "🦠 ಆಗಾಗ್ಗೆ ಸೋಂಕುಗಳು"
+  },
+  "sugar_fast_label": {
+    "en": "Fasting Sugar",
+    "hi": "उपवास शर्करा",
+    "kn": "ಉಪವಾಸ ಸಕ್ಕರೆ"
+  },
+  "sugar_post_label": {
+    "en": "Post-Meal Sugar",
+    "hi": "भोजन के बाद शर्करा",
+    "kn": "ಊಟದ ನಂತರ ಸಕ್ಕರೆ"
+  },
+  "bmi_unit": {
+    "en": "kg/m²",
+    "hi": "kg/m²",
+    "kn": "kg/m²"
+  },
+  "bp_sys_unit": {
+    "en": "mmHg",
+    "hi": "mmHg",
+    "kn": "mmHg"
+  },
+  "bp_dia_unit": {
+    "en": "mmHg",
+    "hi": "mmHg",
+    "kn": "mmHg"
+  },
+  "hr_unit": {
+    "en": "bpm",
+    "hi": "bpm",
+    "kn": "bpm"
+  },
+  "hba1c_unit": {
+    "en": "%",
+    "hi": "%",
+    "kn": "%"
+  },
+  "sugar_fast_unit": {
+    "en": "mg/dL",
+    "hi": "mg/dL",
+    "kn": "mg/dL"
+  },
+  "sugar_post_unit": {
+    "en": "mg/dL",
+    "hi": "mg/dL",
+    "kn": "mg/dL"
+  },
+  "welcome_back": {
+    "en": "Welcome back,",
+    "hi": "वापसी पर स्वागत,",
+    "kn": "ಮತ್ತೆ ಸ್ವಾಗತ,"
+  },
+  "score_label": {
+    "en": "Score",
+    "hi": "स्कोर",
+    "kn": "ಅಂಕ"
+  },
+  "risk_assessment_type": {
+    "en": "Risk Assessment",
+    "hi": "जोखिम मूल्यांकन",
+    "kn": "ಅಪಾಯ ಮೌಲ್ಯಮಾಪನ"
+  },
+  "control_assessment_type": {
+    "en": "Control Assessment",
+    "hi": "नियंत्रण मूल्यांकन",
+    "kn": "ನಿಯಂತ್ರಣ ಮೌಲ್ಯಮಾಪನ"
+  },
+  "report_btn": {
+    "en": "📄 Report",
+    "hi": "📄 रिपोर्ट",
+    "kn": "📄 ವರದಿ"
+  },
+  "streak_btn": {
+    "en": "🔥 Streak",
+    "hi": "🔥 स्ट्रीक",
+    "kn": "🔥 ಸ್ಟ್ರೀಕ್"
+  },
+  "best_label": {
+    "en": "Best:",
+    "hi": "सर्वश्रेष्ठ:",
+    "kn": "ಅತ್ಯುತ್ತಮ:"
+  },
+  "days_label": {
+    "en": "days",
+    "hi": "दिन",
+    "kn": "ದಿನಗಳು"
+  },
+  "today_done_badge": {
+    "en": "✅ Today done!",
+    "hi": "✅ आज पूर्ण!",
+    "kn": "✅ ಇಂದು ಮುಗಿಯಿತು!"
+  },
+  "no_assessment_yet": {
+    "en": "No assessment yet — complete one below to see your summary.",
+    "hi": "अभी कोई मूल्यांकन नहीं — नीचे पूरा करें।",
+    "kn": "ಇನ್ನೂ ಮೌಲ್ಯಮಾಪನ ಇಲ್ಲ — ನಿಮ್ಮ ಸಾರಾಂಶ ನೋಡಲು ಕೆಳಗೆ ಪೂರ್ಣಗೊಳಿಸಿ."
+  },
+  "view_all_link": {
+    "en": "View All →",
+    "hi": "सभी देखें →",
+    "kn": "ಎಲ್ಲಾ ನೋಡಿ →"
+  },
+  "no_active_challenges": {
+    "en": "No active challenges.",
+    "hi": "कोई सक्रिय चुनौती नहीं।",
+    "kn": "ಸಕ್ರಿಯ ಸವಾಲುಗಳಿಲ್ಲ."
+  },
+  "join_one": {
+    "en": "Join one →",
+    "hi": "एक में शामिल हों →",
+    "kn": "ಒಂದರಲ್ಲಿ ಸೇರಿ →"
+  },
+  "new_assessment": {
+    "en": "🩺 New Assessment",
+    "hi": "🩺 नया मूल्यांकन",
+    "kn": "🩺 ಹೊಸ ಮೌಲ್ಯಮಾಪನ"
+  },
+  "role_label": {
+    "en": "I am using DiaRisk Monitor as",
+    "hi": "मैं DiaRisk Monitor उपयोग कर रहा/रही हूँ",
+    "kn": "ನಾನು DiaRisk Monitor ಬಳಸುತ್ತಿದ್ದೇನೆ"
+  },
+  "role_patient_label": {
+    "en": "👤 Patient",
+    "hi": "👤 रोगी",
+    "kn": "👤 ರೋಗಿ"
+  },
+  "role_patient_sub": {
+    "en": "Assessing my own risk or control",
+    "hi": "अपने जोखिम या नियंत्रण का आकलन",
+    "kn": "ನನ್ನ ಸ್ವಂತ ಅಪಾಯ ಅಥವಾ ನಿಯಂತ್ರಣ ಮೌಲ್ಯಮಾಪನ"
+  },
+  "role_caregiver_label": {
+    "en": "🧑‍⚕️ Guardian / Caregiver",
+    "hi": "🧑‍⚕️ अभिभावक / देखभालकर्ता",
+    "kn": "🧑‍⚕️ ಪೋಷಕ / ಆರೈಕೆದಾರ"
+  },
+  "role_caregiver_sub": {
+    "en": "Assessing on behalf of someone else",
+    "hi": "किसी और की ओर से आकलन",
+    "kn": "ಬೇರೆಯವರ ಪರವಾಗಿ ಮೌಲ್ಯಮಾಪನ"
+  },
+  "using_saved_profile": {
+    "en": "✅ Using your saved profile",
+    "hi": "✅ आपकी सहेजी प्रोफ़ाइल का उपयोग",
+    "kn": "✅ ನಿಮ್ಮ ಉಳಿಸಿದ ಪ್ರೊಫೈಲ್ ಬಳಸಲಾಗುತ್ತಿದೆ"
+  },
+  "edit_label": {
+    "en": "Edit",
+    "hi": "संपादित करें",
+    "kn": "ಸಂಪಾದಿಸಿ"
+  },
+  "hide_label": {
+    "en": "Hide",
+    "hi": "छुपाएं",
+    "kn": "ಮರೆಮಾಡಿ"
+  },
+  "age_label": {
+    "en": "Age (years)",
+    "hi": "आयु (वर्ष)",
+    "kn": "ವಯಸ್ಸು (ವರ್ಷ)"
+  },
+  "weight_label": {
+    "en": "Weight (kg)",
+    "hi": "वजन (kg)",
+    "kn": "ತೂಕ (kg)"
+  },
+  "height_label": {
+    "en": "Height (cm)",
+    "hi": "ऊंचाई (cm)",
+    "kn": "ಎತ್ತರ (cm)"
+  },
+  "height_optional": {
+    "en": "optional",
+    "hi": "वैकल्पिक",
+    "kn": "ಐಚ್ಛಿಕ"
+  },
+  "diagnosed_label": {
+    "en": "Has the patient been formally diagnosed with diabetes?",
+    "hi": "क्या रोगी को आधिकारिक रूप से मधुमेह का निदान हुआ है?",
+    "kn": "ರೋಗಿಗೆ ಔಪಚಾರಿಕವಾಗಿ ಮಧುಮೇಹ ನಿರ್ಣಯಿಸಲಾಗಿದೆಯೇ?"
+  },
+  "diagnosed_label_guest": {
+    "en": "Has the patient been formally diagnosed with diabetes by a medical professional?",
+    "hi": "क्या रोगी को किसी चिकित्सक द्वारा आधिकारिक रूप से मधुमेह का निदान हुआ है?",
+    "kn": "ವೈದ್ಯಕೀಯ ವೃತ್ತಿಪರರಿಂದ ರೋಗಿಗೆ ಔಪಚಾರಿಕವಾಗಿ ಮಧುಮೇಹ ನಿರ್ಣಯಿಸಲಾಗಿದೆಯೇ?"
+  },
+  "no_diagnosed_label": {
+    "en": "❌ No — Check my diabetes risk",
+    "hi": "❌ नहीं — मेरा मधुमेह जोखिम जांचें",
+    "kn": "❌ ಇಲ್ಲ — ನನ್ನ ಮಧುಮೇಹ ಅಪಾಯ ಪರಿಶೀಲಿಸಿ"
+  },
+  "no_diagnosed_sub": {
+    "en": "Pre-diagnostic risk awareness + AI early estimation",
+    "hi": "पूर्व-निदान जोखिम जागरूकता + AI प्रारंभिक अनुमान",
+    "kn": "ಪ್ರಿ-ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಅಪಾಯ ಜಾಗೃತಿ + AI ಆರಂಭಿಕ ಅಂದಾಜು"
+  },
+  "yes_diagnosed_label": {
+    "en": "✅ Yes — Assess my diabetes control",
+    "hi": "✅ हाँ — मेरे मधुमेह नियंत्रण का आकलन करें",
+    "kn": "✅ ಹೌದು — ನನ್ನ ಮಧುಮೇಹ ನಿಯಂತ್ರಣ ಮೌಲ್ಯಮಾಪನ"
+  },
+  "yes_diagnosed_sub": {
+    "en": "Monitoring + graphical visualization + habit streak",
+    "hi": "निगरानी + ग्राफिकल विज़ुअलाइज़ेशन + आदत स्ट्रीक",
+    "kn": "ಮೇಲ್ವಿಚಾರಣೆ + ಗ್ರಾಫಿಕಲ್ ವಿಶ್ಲೇಷಣೆ + ಅಭ್ಯಾಸ ಸ್ಟ್ರೀಕ್"
+  },
+  "guest_hero_sub": {
+    "en": "Understand your diabetes risk or track your management — powered by clinical indicators, for educational awareness only.",
+    "hi": "अपने मधुमेह जोखिम को समझें या अपने प्रबंधन को ट्रैक करें — नैदानिक संकेतकों द्वारा संचालित, केवल शैक्षिक जागरूकता के लिए।",
+    "kn": "ನಿಮ್ಮ ಮಧುಮೇಹ ಅಪಾಯವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ ಅಥವಾ ನಿಮ್ಮ ನಿರ್ವಹಣೆಯನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡಿ — ಕ್ಲಿನಿಕಲ್ ಸೂಚಕಗಳಿಂದ ಚಾಲಿತ, ಶೈಕ್ಷಣಿಕ ಜಾಗೃತಿಗಾಗಿ ಮಾತ್ರ."
+  },
+  "patient_name_label": {
+    "en": "Patient Name",
+    "hi": "रोगी का नाम",
+    "kn": "ರೋಗಿಯ ಹೆಸರು"
+  },
+  "full_name_placeholder": {
+    "en": "Full name",
+    "hi": "पूरा नाम",
+    "kn": "ಪೂರ್ಣ ಹೆಸರು"
+  },
+  "feat_graphs_title": {
+    "en": "Visual Data Graphs",
+    "hi": "विज़ुअल डेटा ग्राफ",
+    "kn": "ದೃಶ್ಯ ಡೇಟಾ ಗ್ರಾಫ್"
+  },
+  "feat_graphs_desc": {
+    "en": "Charts for glucose, vitals & symptom trends",
+    "hi": "ग्लूकोज, वाइटल और लक्षण ट्रेंड के लिए चार्ट",
+    "kn": "ಗ್ಲೂಕೋಸ್, ವೈಟಲ್ ಮತ್ತು ರೋಗಲಕ್ಷಣ ಪ್ರವೃತ್ತಿಗಳ ಚಾರ್ಟ್"
+  },
+  "feat_streak_title": {
+    "en": "Streak & Challenges",
+    "hi": "स्ट्रीक और चुनौतियाँ",
+    "kn": "ಸ್ಟ್ರೀಕ್ ಮತ್ತು ಸವಾಲುಗಳು"
+  },
+  "feat_streak_desc": {
+    "en": "Daily habits & optional health challenges",
+    "hi": "दैनिक आदतें और वैकल्पिक स्वास्थ्य चुनौतियाँ",
+    "kn": "ದಿನನಿತ್ಯದ ಅಭ್ಯಾಸಗಳು ಮತ್ತು ಐಚ್ಛಿಕ ಆರೋಗ್ಯ ಸವಾಲುಗಳು"
+  },
+  "feat_ai_title": {
+    "en": "AI Early Estimation",
+    "hi": "AI प्रारंभिक अनुमान",
+    "kn": "AI ಆರಂಭಿಕ ಅಂದಾಜು"
+  },
+  "feat_ai_desc": {
+    "en": "Pre-lab awareness estimate from lifestyle data",
+    "hi": "जीवनशैली डेटा से प्री-लैब जागरूकता अनुमान",
+    "kn": "ಜೀವನಶೈಲಿ ಡೇಟಾದಿಂದ ಪ್ರಿ-ಲ್ಯಾಬ್ ಜಾಗೃತಿ ಅಂದಾಜು"
+  },
+  "feat_actions_title": {
+    "en": "Micro-Actions",
+    "hi": "माइक्रो-एक्शन",
+    "kn": "ಮೈಕ್ರೋ-ಕ್ರಿಯೆಗಳು"
+  },
+  "feat_actions_desc": {
+    "en": "Personalized small steps based on your results",
+    "hi": "आपके परिणामों पर आधारित व्यक्तिगत छोटे कदम",
+    "kn": "ನಿಮ್ಮ ಫಲಿತಾಂಶಗಳ ಆಧಾರದ ಮೇಲೆ ವೈಯಕ್ತಿಕ ಸಣ್ಣ ಹೆಜ್ಜೆಗಳು"
+  },
+  "feat_report_title": {
+    "en": "Downloadable Report",
+    "hi": "डाउनलोड करने योग्य रिपोर्ट",
+    "kn": "ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದಾದ ವರದಿ"
+  },
+  "feat_report_desc": {
+    "en": "Take a summary to your next appointment",
+    "hi": "अगली अपॉइंटमेंट पर एक सारांश लें",
+    "kn": "ನಿಮ್ಮ ಮುಂದಿನ ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್‌ಗೆ ಸಾರಾಂಶ ತೆಗೆದುಕೊಳ್ಳಿ"
+  },
+  "feat_lang_title": {
+    "en": "3-Language Support",
+    "hi": "3-भाषा समर्थन",
+    "kn": "3-ಭಾಷಾ ಬೆಂಬಲ"
+  },
+  "feat_lang_desc": {
+    "en": "English, Hindi, and Kannada UI",
+    "hi": "अंग्रेजी, हिंदी और कन्नड़ UI",
+    "kn": "ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಮತ್ತು ಕನ್ನಡ UI"
+  },
+  "landing_disclaimer": {
+    "en": "DiaRisk Monitor is NOT a medical device. It does not diagnose or prescribe. All results are for educational awareness and habit motivation only. Always consult a qualified healthcare professional for medical advice.",
+    "hi": "DiaRisk Monitor एक चिकित्सा उपकरण नहीं है। यह निदान या प्रिस्क्रिप्शन नहीं देता। सभी परिणाम केवल शैक्षिक जागरूकता और आदत प्रेरणा के लिए हैं। चिकित्सा सलाह के लिए हमेशा एक योग्य स्वास्थ्य पेशेवर से परामर्श लें।",
+    "kn": "DiaRisk Monitor ಒಂದು ವೈದ್ಯಕೀಯ ಸಾಧನ ಅಲ್ಲ. ಇದು ರೋಗನಿರ್ಣಯ ಅಥವಾ ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್ ನೀಡುವುದಿಲ್ಲ. ಎಲ್ಲಾ ಫಲಿತಾಂಶಗಳು ಶೈಕ್ಷಣಿಕ ಜಾಗೃತಿ ಮತ್ತು ಅಭ್ಯಾಸ ಪ್ರೇರಣೆಗಾಗಿ ಮಾತ್ರ. ವೈದ್ಯಕೀಯ ಸಲಹೆಗಾಗಿ ಯಾವಾಗಲೂ ಅರ್ಹ ಆರೋಗ್ಯ ವೃತ್ತಿಪರರನ್ನು ಸಂಪರ್ಕಿಸಿ."
+  },
+  "important_label": {
+    "en": "⚠ Important:",
+    "hi": "⚠ महत्वपूर्ण:",
+    "kn": "⚠ ಮುಖ್ಯ:"
+  },
+  "step1_title": {
+    "en": "Risk Factors",
+    "hi": "जोखिम कारक",
+    "kn": "ಅಪಾಯ ಅಂಶಗಳು"
+  },
+  "step1_sub": {
+    "en": "Select all that apply · We'll also gather some lifestyle details",
+    "hi": "सभी लागू चुनें · हम कुछ जीवनशैली विवरण भी एकत्र करेंगे",
+    "kn": "ಅನ್ವಯಿಸುವ ಎಲ್ಲವನ್ನೂ ಆಯ್ಕೆ ಮಾಡಿ · ನಾವು ಕೆಲವು ಜೀವನಶೈಲಿ ವಿವರಗಳನ್ನೂ ಸಂಗ್ರಹಿಸುತ್ತೇವೆ"
+  },
+  "select_risk_factors": {
+    "en": "Select All Risk Factors That Apply",
+    "hi": "सभी लागू जोखिम कारक चुनें",
+    "kn": "ಅನ್ವಯಿಸುವ ಎಲ್ಲಾ ಅಪಾಯ ಅಂಶಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿ"
+  },
+  "rf_family": {
+    "en": "👨‍👩‍👧 Family history of diabetes",
+    "hi": "👨‍👩‍👧 मधुमेह का पारिवारिक इतिहास",
+    "kn": "👨‍👩‍👧 ಮಧುಮೇಹದ ಕೌಟುಂಬಿಕ ಇತಿಹಾಸ"
+  },
+  "rf_overweight": {
+    "en": "⚖️ Overweight or Obese (BMI ≥ 25)",
+    "hi": "⚖️ अधिक वजन या मोटापा (BMI ≥ 25)",
+    "kn": "⚖️ ಅಧಿಕ ತೂಕ ಅಥವಾ ಬೊಜ್ಜು (BMI ≥ 25)"
+  },
+  "rf_sedentary": {
+    "en": "🛋️ Sedentary / low physical activity",
+    "hi": "🛋️ आसीन / कम शारीरिक गतिविधि",
+    "kn": "🛋️ ನಿಷ್ಕ್ರಿಯ / ಕಡಿಮೆ ದೈಹಿಕ ಚಟುವಟಿಕೆ"
+  },
+  "rf_bp_chol": {
+    "en": "💊 High blood pressure or cholesterol",
+    "hi": "💊 उच्च रक्तचाप या कोलेस्ट्रॉल",
+    "kn": "💊 ಅಧಿಕ ರಕ್ತದೊತ್ತಡ ಅಥವಾ ಕೊಲೆಸ್ಟ್ರಾಲ್"
+  },
+  "rf_acanthosis": {
+    "en": "🔵 Dark skin patches (Acanthosis Nigricans)",
+    "hi": "🔵 त्वचा पर काले धब्बे (Acanthosis Nigricans)",
+    "kn": "🔵 ಚರ್ಮದ ಕಪ್ಪು ತೇಪೆಗಳು (Acanthosis Nigricans)"
+  },
+  "autodetect_label": {
+    "en": "ℹ️ Auto-detected",
+    "hi": "ℹ️ स्वतः पहचाना गया",
+    "kn": "ℹ️ ಸ್ವಯಂ ಪತ್ತೆ"
+  },
+  "autodetect_msg": {
+    "en": "Age factor (over 45 years) will be automatically applied based on your entered age.",
+    "hi": "आयु कारक (45 वर्ष से अधिक) आपकी दर्ज आयु के आधार पर स्वचालित रूप से लागू होगा।",
+    "kn": "ವಯಸ್ಸಿನ ಅಂಶ (45 ವರ್ಷಕ್ಕಿಂತ ಹೆಚ್ಚು) ನಿಮ್ಮ ನಮೂದಿಸಿದ ವಯಸ್ಸಿನ ಆಧಾರದ ಮೇಲೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅನ್ವಯಿಸಲಾಗುತ್ತದೆ."
+  },
+  "ai_lifestyle_title": {
+    "en": "🤖 Lifestyle Details — for AI Early Risk Estimation",
+    "hi": "🤖 जीवनशैली विवरण — AI प्रारंभिक जोखिम अनुमान के लिए",
+    "kn": "🤖 ಜೀವನಶೈಲಿ ವಿವರಗಳು — AI ಆರಂಭಿಕ ಅಪಾಯ ಅಂದಾಜಿಗಾಗಿ"
+  },
+  "ai_lifestyle_note": {
+    "en": "These are used for an awareness-only AI estimate before lab tests. Not diagnostic.",
+    "hi": "ये लैब परीक्षण से पहले केवल जागरूकता के लिए AI अनुमान में उपयोग किए जाते हैं। निदान नहीं।",
+    "kn": "ಇವು ಲ್ಯಾಬ್ ಪರೀಕ್ಷೆಗಳ ಮೊದಲು ಜಾಗೃತಿ-ಮಾತ್ರ AI ಅಂದಾಜಿಗಾಗಿ ಬಳಸಲಾಗುತ್ತದೆ. ರೋಗನಿರ್ಣಯ ಅಲ್ಲ."
+  },
+  "family_hist_label": {
+    "en": "Family History of Diabetes?",
+    "hi": "मधुमेह का पारिवारिक इतिहास?",
+    "kn": "ಮಧುಮೇಹದ ಕೌಟುಂಬಿಕ ಇತಿಹಾಸ?"
+  },
+  "fh_no": {
+    "en": "No family history",
+    "hi": "कोई पारिवारिक इतिहास नहीं",
+    "kn": "ಯಾವುದೇ ಕೌಟುಂಬಿಕ ಇತಿಹಾಸ ಇಲ್ಲ"
+  },
+  "fh_grandparent": {
+    "en": "Grandparent only",
+    "hi": "केवल दादा-दादी/नाना-नानी",
+    "kn": "ಅಜ್ಜ-ಅಜ್ಜಿ ಮಾತ್ರ"
+  },
+  "fh_parent": {
+    "en": "Parent or sibling with diabetes",
+    "hi": "माता-पिता या भाई-बहन को मधुमेह",
+    "kn": "ಪೋಷಕ ಅಥವಾ ಒಡಹುಟ್ಟಿದವರಿಗೆ ಮಧುಮೇಹ"
+  },
+  "sleep_label": {
+    "en": "Average Sleep (hours/night)",
+    "hi": "औसत नींद (घंटे/रात)",
+    "kn": "ಸರಾಸರಿ ನಿದ್ರೆ (ಘಂಟೆ/ರಾತ್ರಿ)"
+  },
+  "activity_label": {
+    "en": "Daily Activity (minutes)",
+    "hi": "दैनिक गतिविधि (मिनट)",
+    "kn": "ದೈನಂದಿನ ಚಟುವಟಿಕೆ (ನಿಮಿಷ)"
+  },
+  "diet_pattern_label": {
+    "en": "Overall Diet Pattern",
+    "hi": "समग्र आहार पैटर्न",
+    "kn": "ಒಟ್ಟಾರೆ ಆಹಾರ ಮಾದರಿ"
+  },
+  "diet_good": {
+    "en": "Good — mostly whole foods, limited sugar",
+    "hi": "अच्छा — ज्यादातर संपूर्ण आहार, सीमित चीनी",
+    "kn": "ಉತ್ತಮ — ಹೆಚ್ಚಾಗಿ ಸಂಪೂರ್ಣ ಆಹಾರ, ಸೀಮಿತ ಸಕ್ಕರೆ"
+  },
+  "diet_moderate": {
+    "en": "Moderate — some processed foods occasionally",
+    "hi": "मध्यम — कभी-कभी कुछ प्रसंस्कृत खाद्य पदार्थ",
+    "kn": "ಮಧ್ಯಮ — ಕೆಲವೊಮ್ಮೆ ಕೆಲವು ಸಂಸ್ಕರಿಸಿದ ಆಹಾರ"
+  },
+  "diet_poor": {
+    "en": "Poor — high sugar/processed foods regularly",
+    "hi": "खराब — नियमित रूप से उच्च चीनी/प्रसंस्कृत खाद्य पदार्थ",
+    "kn": "ಕಳಪೆ — ನಿಯಮಿತವಾಗಿ ಹೆಚ್ಚು ಸಕ್ಕರೆ/ಸಂಸ್ಕರಿಸಿದ ಆಹಾರ"
+  },
+  "next_symptoms": {
+    "en": "Next: Symptoms →",
+    "hi": "अगला: लक्षण →",
+    "kn": "ಮುಂದೆ: ರೋಗಲಕ್ಷಣಗಳು →"
+  },
+  "gamification_sub": {
+    "en": "Gamification Module · Completely Optional",
+    "hi": "गेमिफिकेशन मॉड्यूल · पूरी तरह वैकल्पिक",
+    "kn": "ಗೇಮಿಫಿಕೇಶನ್ ಮಾಡ್ಯೂಲ್ · ಸಂಪೂರ್ಣ ಐಚ್ಛಿಕ"
+  },
+  "ch_sugar_name": {
+    "en": "7-Day Sugar Reset Challenge",
+    "hi": "7-दिन शुगर रिसेट चुनौती",
+    "kn": "7-ದಿನ ಸಕ್ಕರೆ ರೀಸೆಟ್ ಸವಾಲು"
+  },
+  "ch_sugar_desc": {
+    "en": "Avoid added sugars for 7 days. Helps stabilize glucose and reduce cravings.",
+    "hi": "7 दिनों तक अतिरिक्त शर्करा से बचें। ग्लूकोज को स्थिर करने और लालसा कम करने में मदद करता है।",
+    "kn": "7 ದಿನಗಳ ಕಾಲ ಸೇರಿಸಿದ ಸಕ್ಕರೆ ತಪ್ಪಿಸಿ. ಗ್ಲೂಕೋಸ್ ಸ್ಥಿರಗೊಳಿಸಲು ಮತ್ತು ಕ್ರೇವಿಂಗ್ ಕಡಿಮೆ ಮಾಡಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ."
+  },
+  "ch_sugar_days": {
+    "en": "🗓 7 days · Difficulty: Medium",
+    "hi": "🗓 7 दिन · कठिनाई: मध्यम",
+    "kn": "🗓 7 ದಿನಗಳು · ಕಷ್ಟ: ಮಧ್ಯಮ"
+  },
+  "ch_steps_name": {
+    "en": "10K Steps for Stable Glucose",
+    "hi": "स्थिर ग्लूकोज के लिए 10K कदम",
+    "kn": "ಸ್ಥಿರ ಗ್ಲೂಕೋಸ್‌ಗಾಗಿ 10K ಹೆಜ್ಜೆಗಳು"
+  },
+  "ch_steps_desc": {
+    "en": "Walk 10,000 steps daily for 5 days. Exercise helps insulin sensitivity.",
+    "hi": "5 दिनों तक रोज 10,000 कदम चलें। व्यायाम इंसुलिन संवेदनशीलता में मदद करता है।",
+    "kn": "5 ದಿನಗಳ ಕಾಲ ದಿನಕ್ಕೆ 10,000 ಹೆಜ್ಜೆ ನಡೆಯಿರಿ. ವ್ಯಾಯಾಮ ಇನ್ಸುಲಿನ್ ಸಂವೇದನಶೀಲತೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ."
+  },
+  "ch_steps_days": {
+    "en": "🗓 5 days · Difficulty: Moderate",
+    "hi": "🗓 5 दिन · कठिनाई: मध्यम",
+    "kn": "🗓 5 ದಿನಗಳು · ಕಷ್ಟ: ಮಧ್ಯಮ"
+  },
+  "ch_sleep_name": {
+    "en": "5-Day Sleep Fix Challenge",
+    "hi": "5-दिन नींद सुधार चुनौती",
+    "kn": "5-ದಿನ ನಿದ್ರೆ ಸುಧಾರಣಾ ಸವಾಲು"
+  },
+  "ch_sleep_desc": {
+    "en": "Sleep 7–8 hours for 5 consecutive days. Quality sleep supports glucose regulation.",
+    "hi": "5 लगातार दिनों तक 7-8 घंटे सोएं। गुणवत्तापूर्ण नींद ग्लूकोज नियमन में सहायता करती है।",
+    "kn": "5 ಸತತ ದಿನಗಳ ಕಾಲ 7-8 ಘಂಟೆ ನಿದ್ರಿಸಿ. ಗುಣಮಟ್ಟದ ನಿದ್ರೆ ಗ್ಲೂಕೋಸ್ ನಿಯಂತ್ರಣಕ್ಕೆ ಬೆಂಬಲ ನೀಡುತ್ತದೆ."
+  },
+  "ch_sleep_days": {
+    "en": "🗓 5 days · Difficulty: Easy",
+    "hi": "🗓 5 दिन · कठिनाई: आसान",
+    "kn": "🗓 5 ದಿನಗಳು · ಕಷ್ಟ: ಸುಲಭ"
+  },
+  "ch_active_badge": {
+    "en": "✅ Active",
+    "hi": "✅ सक्रिय",
+    "kn": "✅ ಸಕ್ರಿಯ"
+  },
+  "ch_complete_badge": {
+    "en": "🏆 Challenge Complete! Well done!",
+    "hi": "🏆 चुनौती पूर्ण! शाबाश!",
+    "kn": "🏆 ಸವಾಲು ಪೂರ್ಣ! ಭೇಷ್!"
+  },
+  "started_label": {
+    "en": "Started:",
+    "hi": "शुरू हुआ:",
+    "kn": "ಪ್ರಾರಂಭಿಸಿದ:"
+  },
+  "ch_note": {
+    "en": "These challenges are completely optional motivational tools. They are not medical prescriptions. Progress at your own pace and celebrate small wins.",
+    "hi": "ये चुनौतियाँ पूरी तरह वैकल्पिक प्रेरक उपकरण हैं। ये चिकित्सा नुस्खे नहीं हैं। अपनी गति से आगे बढ़ें और छोटी जीत का जश्न मनाएं।",
+    "kn": "ಈ ಸವಾಲುಗಳು ಸಂಪೂರ್ಣ ಐಚ್ಛಿಕ ಪ್ರೇರಕ ಸಾಧನಗಳಾಗಿವೆ. ಇವು ವೈದ್ಯಕೀಯ ಪ್ರಿಸ್ಕ್ರಿಪ್ಷನ್‌ಗಳಲ್ಲ. ನಿಮ್ಮ ವೇಗದಲ್ಲಿ ಮುಂದುವರಿಯಿರಿ ಮತ್ತು ಸಣ್ಣ ಗೆಲುವುಗಳನ್ನು ಆಚರಿಸಿ."
+  },
+  "ch_note_label": {
+    "en": "ℹ️ Note:",
+    "hi": "ℹ️ नोट:",
+    "kn": "ℹ️ ಗಮನಿಸಿ:"
+  },
+  "day_of_label": {
+    "en": "Day",
+    "hi": "दिन",
+    "kn": "ದಿನ"
+  },
+  "of_label": {
+    "en": "of",
+    "hi": "में से",
+    "kn": "ರಲ್ಲಿ"
+  },
+  "pct_complete": {
+    "en": "% complete",
+    "hi": "% पूर्ण",
+    "kn": "% ಪೂರ್ಣ"
+  },
+  "leave_blank_vitals": {
+    "en": "Leave blank if not available from recent reports.",
+    "hi": "यदि हाल की रिपोर्ट से उपलब्ध नहीं है तो खाली छोड़ें।",
+    "kn": "ಇತ್ತೀಚಿನ ವರದಿಗಳಿಂದ ಲಭ್ಯವಿಲ್ಲದಿದ್ದರೆ ಖಾಲಿ ಬಿಡಿ."
+  },
+  "streak_dashboard_title": {
+    "en": "Streak Dashboard",
+    "hi": "स्ट्रीक डैशबोर्ड",
+    "kn": "ಸ್ಟ್ರೀಕ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್"
+  },
+  "consistency_label": {
+    "en": "Consistency",
+    "hi": "निरंतरता",
+    "kn": "ಸಾತತ್ಯ"
+  },
+  "nav_challenges_link": {
+    "en": "Challenges",
+    "hi": "चुनौतियाँ",
+    "kn": "ಸವಾಲುಗಳು"
+  },
+  "habit_dashboard_sub": {
+    "en": "Habit Stabilization Dashboard",
+    "hi": "आदत स्थिरीकरण डैशबोर्ड",
+    "kn": "ಅಭ್ಯಾಸ ಸ್ಥಿರೀಕರಣ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್"
+  },
+  "streak_sub": {
+    "en": "Daily check-ins build lasting health habits · No pressure, just progress",
+    "hi": "दैनिक चेक-इन स्थायी स्वास्थ्य आदतें बनाते हैं · कोई दबाव नहीं, बस प्रगति",
+    "kn": "ದಿನನಿತ್ಯದ ಚೆಕ್-ಇನ್ ಶಾಶ್ವತ ಆರೋಗ್ಯ ಅಭ್ಯಾಸಗಳನ್ನು ನಿರ್ಮಿಸುತ್ತದೆ · ಒತ್ತಡ ಇಲ್ಲ, ಕೇವಲ ಪ್ರಗತಿ"
+  },
+  "guest_streak_notice": {
+    "en": "💡 Your streak is saved in this browser. Login to keep it permanently across devices.",
+    "hi": "💡 आपकी स्ट्रीक इस ब्राउज़र में सहेजी गई है। इसे उपकरणों में स्थायी रूप से रखने के लिए लॉगिन करें।",
+    "kn": "💡 ನಿಮ್ಮ ಸ್ಟ್ರೀಕ್ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ. ಸಾಧನಗಳಲ್ಲಿ ಶಾಶ್ವತವಾಗಿ ಇಡಲು ಲಾಗಿನ್ ಮಾಡಿ."
+  },
+  "todays_checkin": {
+    "en": "TODAY'S CHECK-IN",
+    "hi": "आज का चेक-इन",
+    "kn": "ಇಂದಿನ ಚೆಕ್-ಇನ್"
+  },
+  "checkin_done_title": {
+    "en": "Today's check-in complete!",
+    "hi": "आज का चेक-इन पूरा!",
+    "kn": "ಇಂದಿನ ಚೆಕ್-ಇನ್ ಪೂರ್ಣ!"
+  },
+  "checkin_done_sub": {
+    "en": "Your streak is safe. Come back tomorrow to keep it going.",
+    "hi": "आपकी स्ट्रीक सुरक्षित है। इसे जारी रखने के लिए कल वापस आएं।",
+    "kn": "ನಿಮ್ಮ ಸ್ಟ್ರೀಕ್ ಸುರಕ್ಷಿತ. ಮುಂದುವರಿಸಲು ನಾಳೆ ಬನ್ನಿ."
+  },
+  "streak_active_msg": {
+    "en": "-day streak active",
+    "hi": "-दिन स्ट्रीक सक्रिय",
+    "kn": "-ದಿನ ಸ್ಟ್ರೀಕ್ ಸಕ್ರಿಯ"
+  },
+  "sleep_hours_label": {
+    "en": "😴 SLEEP HOURS",
+    "hi": "😴 नींद के घंटे",
+    "kn": "😴 ನಿದ್ರೆಯ ಘಂಟೆಗಳು"
+  },
+  "activity_label_ci": {
+    "en": "🚶 STEPS / ACTIVITY (MINS)",
+    "hi": "🚶 कदम / गतिविधि (मिनट)",
+    "kn": "🚶 ಹೆಜ್ಜೆಗಳು / ಚಟುವಟಿಕೆ (ನಿಮಿಷ)"
+  },
+  "diet_label_ci": {
+    "en": "🥗 DIET ADHERENCE",
+    "hi": "🥗 आहार अनुपालन",
+    "kn": "🥗 ಆಹಾರ ಪಾಲನೆ"
+  },
+  "mood_label_ci": {
+    "en": "😊 MOOD / STRESS LEVEL",
+    "hi": "😊 मनोदशा / तनाव स्तर",
+    "kn": "😊 ಮನಸ್ಥಿತಿ / ಒತ್ತಡ ಮಟ್ಟ"
+  },
+  "glucose_label_ci": {
+    "en": "🩸 GLUCOSE CHECK DONE TODAY?",
+    "hi": "🩸 आज ग्लूकोज जांच हुई?",
+    "kn": "🩸 ಇಂದು ಗ್ಲೂಕೋಸ್ ಪರೀಕ್ಷೆ ಆಯಿತೇ?"
+  },
+  "diet_yes": {
+    "en": "✅ Yes — ate well today",
+    "hi": "✅ हाँ — आज अच्छा खाया",
+    "kn": "✅ ಹೌದು — ಇಂದು ಚೆನ್ನಾಗಿ ತಿಂದೆ"
+  },
+  "diet_partial": {
+    "en": "⚠️ Partial — could be better",
+    "hi": "⚠️ आंशिक — बेहतर हो सकता था",
+    "kn": "⚠️ ಭಾಗಶಃ — ಇನ್ನೂ ಉತ್ತಮವಾಗಬಹುದಿತ್ತು"
+  },
+  "diet_no": {
+    "en": "❌ No — off track today",
+    "hi": "❌ नहीं — आज पटरी से उतरा",
+    "kn": "❌ ಇಲ್ಲ — ಇಂದು ದಾರಿ ತಪ್ಪಿದೆ"
+  },
+  "mood_great": {
+    "en": "😄 Great — low stress",
+    "hi": "😄 बढ़िया — कम तनाव",
+    "kn": "😄 ಉತ್ತಮ — ಕಡಿಮೆ ಒತ್ತಡ"
+  },
+  "mood_ok": {
+    "en": "😐 Okay — moderate",
+    "hi": "😐 ठीक — मध्यम",
+    "kn": "😐 ಸರಿ — ಮಧ್ಯಮ"
+  },
+  "mood_stressed": {
+    "en": "😟 Stressed — high stress",
+    "hi": "😟 तनावग्रस्त — अत्यधिक तनाव",
+    "kn": "😟 ಒತ್ತಡದಲ್ಲಿ — ಅಧಿಕ ಒತ್ತಡ"
+  },
+  "glucose_yes": {
+    "en": "✅ Yes — checked",
+    "hi": "✅ हाँ — जांच की",
+    "kn": "✅ ಹೌದು — ಪರೀಕ್ಷಿಸಲಾಗಿದೆ"
+  },
+  "glucose_no": {
+    "en": "❌ Not today",
+    "hi": "❌ आज नहीं",
+    "kn": "❌ ಇಂದು ಇಲ್ಲ"
+  },
+  "active_challenges_title": {
+    "en": "ACTIVE CHALLENGES",
+    "hi": "सक्रिय चुनौतियाँ",
+    "kn": "ಸಕ್ರಿಯ ಸವಾಲುಗಳು"
+  },
+  "no_active_challenges_yet": {
+    "en": "No active challenges yet.",
+    "hi": "अभी कोई सक्रिय चुनौती नहीं।",
+    "kn": "ಇನ್ನೂ ಯಾವುದೇ ಸಕ್ರಿಯ ಸವಾಲಿಲ್ಲ."
+  },
+  "join_a_challenge": {
+    "en": "Join a challenge →",
+    "hi": "एक चुनौती में शामिल हों →",
+    "kn": "ಒಂದು ಸವಾಲಿನಲ್ಲಿ ಸೇರಿ →"
+  },
+  "streak_purpose": {
+    "en": "This streak system is for motivation and habit building only. Missing a day is completely okay — restart anytime. This is not a medical monitoring tool.",
+    "hi": "यह स्ट्रीक सिस्टम केवल प्रेरणा और आदत निर्माण के लिए है। एक दिन चूकना बिल्कुल ठीक है — कभी भी पुनः शुरू करें। यह कोई चिकित्सा निगरानी उपकरण नहीं है।",
+    "kn": "ಈ ಸ್ಟ್ರೀಕ್ ವ್ಯವಸ್ಥೆ ಪ್ರೇರಣೆ ಮತ್ತು ಅಭ್ಯಾಸ ನಿರ್ಮಾಣಕ್ಕಾಗಿ ಮಾತ್ರ. ಒಂದು ದಿನ ತಪ್ಪಿಸಿಕೊಳ್ಳುವುದು ಸಂಪೂರ್ಣ ಸರಿ — ಯಾವಾಗ ಬೇಕಾದರೂ ಪುನರಾರಂಭಿಸಿ. ಇದು ವೈದ್ಯಕೀಯ ಮೇಲ್ವಿಚಾರಣಾ ಸಾಧನ ಅಲ್ಲ."
+  },
+  "streak_purpose_label": {
+    "en": "🎯 Purpose:",
+    "hi": "🎯 उद्देश्य:",
+    "kn": "🎯 ಉದ್ದೇಶ:"
+  },
+  "saving_label": {
+    "en": "⏳ Saving...",
+    "hi": "⏳ सहेज रहे हैं...",
+    "kn": "⏳ ಉಳಿಸಲಾಗುತ್ತಿದೆ..."
+  },
+  "view_all_challenges": {
+    "en": "View All →",
+    "hi": "सभी देखें →",
+    "kn": "ಎಲ್ಲಾ ನೋಡಿ →"
+  },
+  "day_slash": {
+    "en": "Day",
+    "hi": "दिन",
+    "kn": "ದಿನ"
+  }
+}

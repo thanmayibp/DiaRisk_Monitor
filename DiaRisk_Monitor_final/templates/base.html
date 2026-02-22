@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DiaRisk Monitor</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:#0a9396; --teal-dark:#005f73; --teal-light:#94d2bd;
+  --slate:#1e3a4a; --amber:#ee9b00; --danger:#e63946;
+  --white:#ffffff; --bg:#f0f7f8; --text:#1a2332; --muted:#5a7282;
+  --border:#dde6e8; --card:rgba(255,255,255,0.98);
+  --shadow:0 2px 14px rgba(0,95,115,0.09);
+  --shadow-lg:0 8px 48px rgba(0,95,115,0.14);
+  --radius:18px; --radius-sm:11px;
+  --green:#16a34a; --green-bg:#f0fdf4; --green-border:#86efac;
+  --orange:#d97706; --orange-bg:#fffbeb; --orange-border:#fcd34d;
+  --red:#dc2626; --red-bg:#fef2f2; --red-border:#fca5a5;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.55}
+body::before{content:'';position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 70% 55% at 5% 10%,rgba(10,147,150,.06) 0%,transparent 55%),radial-gradient(ellipse 55% 65% at 95% 90%,rgba(38,70,83,.05) 0%,transparent 55%),radial-gradient(ellipse 40% 40% at 50% 50%,rgba(148,210,189,.03) 0%,transparent 60%);pointer-events:none}
+
+/* ── Topbar ── */
+.topbar{position:sticky;top:0;z-index:200;height:62px;background:rgba(255,255,255,.93);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 26px;box-shadow:0 1px 8px rgba(0,95,115,.06)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--teal-dark));display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 3px 10px rgba(10,147,150,.3)}
+.logo-name{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--teal-dark);font-weight:700}
+.logo-name span{color:var(--teal)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.disclaimer-bar{background:linear-gradient(90deg,#fef9e7,#fffbeb);border-bottom:1px solid #f5d060;padding:6px 24px;font-size:.71rem;font-weight:600;color:#854d0e;text-align:center}
+.lang-toggle{display:flex;gap:4px}
+.lang-btn{padding:4px 11px;border-radius:20px;border:1.5px solid var(--border);background:transparent;font-family:'Sora',sans-serif;font-size:.7rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .18s}
+.lang-btn:hover{border-color:var(--teal);color:var(--teal)}
+.lang-btn.active{background:var(--teal);border-color:var(--teal);color:white}
+.nav-link{font-size:.75rem;font-weight:600;color:var(--muted);text-decoration:none;padding:5px 10px;border-radius:8px;transition:all .18s}
+.nav-link:hover{background:var(--bg);color:var(--teal)}
+
+/* ── Layout ── */
+.page{position:relative;z-index:1}
+.container{max-width:700px;margin:0 auto;padding:2.5rem 20px 4rem}
+.container-wide{max-width:860px;margin:0 auto;padding:2.5rem 20px 4rem}
+
+/* ── Card ── */
+.card{background:var(--card);border-radius:var(--radius);padding:2.2rem 2.4rem;box-shadow:var(--shadow-lg);border:1px solid rgba(255,255,255,.9);animation:riseIn .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ── Progress ── */
+.progress-strip{display:flex;gap:6px;margin:20px 0 0}
+.pip{height:4px;flex:1;border-radius:2px;background:var(--border);transition:background .35s}
+.pip.done{background:var(--teal-light)}
+.pip.active{background:var(--teal)}
+
+/* ── Step Header ── */
+.step-head{display:flex;align-items:center;gap:14px;margin-bottom:2rem}
+.step-num{width:44px;height:44px;border-radius:13px;flex-shrink:0;background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:white;font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 12px rgba(10,147,150,.28)}
+.step-title{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--slate)}
+.step-sub{font-size:.81rem;color:var(--muted);margin-top:2px}
+
+/* ── Form ── */
+.form-group{margin-bottom:1.4rem}
+.field-label{display:block;font-size:.76rem;font-weight:700;color:var(--slate);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+input[type="text"],input[type="number"],select{width:100%;padding:11px 15px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:'Sora',sans-serif;font-size:.92rem;color:var(--text);background:white;outline:none;transition:border-color .18s,box-shadow .18s}
+input:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(10,147,150,.13)}
+input::placeholder{color:#a8bfc7}
+.input-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.input-row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.input-row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+
+/* ── Check/Radio Cards ── */
+.check-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.check-card{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:var(--radius-sm);border:1.5px solid var(--border);cursor:pointer;transition:all .18s;background:white;user-select:none}
+.check-card:hover{border-color:var(--teal-light);background:#f5fdfd}
+.check-card.ticked{border-color:var(--teal);background:#ebfafa}
+.check-card input{display:none}
+.tick-box{width:20px;height:20px;flex-shrink:0;border:2px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:all .18s}
+.check-card.ticked .tick-box{background:var(--teal);border-color:var(--teal)}
+.check-card.ticked .tick-box::after{content:'✓';color:white;font-size:11px;font-weight:800}
+.check-text{font-size:.82rem;color:var(--text);line-height:1.35}
+.radio-stack{display:flex;flex-direction:column;gap:8px}
+.radio-card{display:flex;align-items:center;gap:13px;padding:13px 16px;border-radius:var(--radius-sm);border:1.5px solid var(--border);cursor:pointer;background:white;transition:all .18s;user-select:none}
+.radio-card:hover{border-color:var(--teal-light);background:#f5fdfd}
+.radio-card.picked{border-color:var(--teal);background:#ebfafa}
+.radio-card input{display:none}
+.radio-dot{width:20px;height:20px;border-radius:50%;flex-shrink:0;border:2px solid var(--border);transition:all .18s;display:flex;align-items:center;justify-content:center}
+.radio-card.picked .radio-dot{border-color:var(--teal)}
+.radio-card.picked .radio-dot::after{content:'';width:10px;height:10px;background:var(--teal);border-radius:50%}
+.radio-label{font-size:.88rem;color:var(--text);font-weight:600}
+.radio-sub{font-size:.74rem;color:var(--muted);margin-top:1px}
+
+/* ── Divider ── */
+.divider{border:none;border-top:1px solid var(--border);margin:1.4rem 0}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 26px;border-radius:var(--radius-sm);font-family:'Sora',sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;border:none;text-decoration:none;transition:all .18s}
+.btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal-dark));color:white;box-shadow:0 3px 14px rgba(10,147,150,.3)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 5px 20px rgba(10,147,150,.4)}
+.btn-ghost{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.btn-ghost:hover{background:#f0fdfd}
+.btn-danger{background:linear-gradient(135deg,var(--danger),#c1121f);color:white}
+.btn-amber{background:linear-gradient(135deg,var(--amber),#b45309);color:white}
+.btn-row{display:flex;justify-content:flex-end;gap:10px;margin-top:2rem}
+.btn-row.spaced{justify-content:space-between}
+
+/* ── Info Box ── */
+.info-box{background:linear-gradient(135deg,#f0f9ff,#e8f6f6);border:1px solid var(--teal-light);border-radius:var(--radius-sm);padding:1rem 1.2rem;margin:1rem 0}
+.info-box h4{font-size:.74rem;font-weight:800;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.info-box p{font-size:.86rem;color:var(--slate);line-height:1.6}
+
+/* ── Score Display ── */
+.score-display{text-align:center;padding:1.8rem 1.5rem 1rem}
+.score-badge{display:inline-block;background:linear-gradient(135deg,#f0f9ff,#e0f5f5);border:3px solid var(--teal-light);border-radius:20px;padding:1.4rem 3rem;margin-bottom:.8rem}
+.score-number{font-family:'Playfair Display',serif;font-size:3.6rem;line-height:1;font-weight:900;letter-spacing:-.03em}
+.score-denom{font-size:1.5rem;color:var(--muted);font-weight:400}
+.result-cat{font-family:'Playfair Display',serif;font-size:1.75rem;text-align:center;margin-top:.5rem}
+
+/* ── Vitals Input ── */
+.vitals-input-box{background:linear-gradient(135deg,#f0f9ff,#e8f6f6);border:1.5px solid var(--teal-light);border-radius:var(--radius-sm);padding:1.2rem;margin-bottom:1.4rem}
+.vitals-input-box .vi-title{font-size:.75rem;font-weight:800;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.9rem}
+.vitals-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vital-field label{display:block;font-size:.7rem;font-weight:700;color:var(--slate);margin-bottom:3px;text-transform:uppercase}
+.vital-field .v-unit{font-size:.65rem;color:var(--muted);font-weight:500;margin-left:3px}
+
+/* ── Micro Actions ── */
+.micro-actions{margin:1.4rem 0}
+.micro-actions h4{font-size:.75rem;font-weight:800;color:var(--slate);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.8rem}
+.action-cards{display:grid;grid-template-columns:1fr;gap:8px}
+.action-card{display:flex;gap:12px;align-items:flex-start;background:white;border:1px solid var(--border);border-radius:12px;padding:12px 14px;transition:box-shadow .18s}
+.action-card:hover{box-shadow:var(--shadow)}
+.action-ico{font-size:1.5rem;flex-shrink:0;margin-top:1px}
+.action-body{}
+.action-title{font-size:.85rem;font-weight:700;color:var(--slate);margin-bottom:3px}
+.action-desc{font-size:.78rem;color:var(--muted);line-height:1.45}
+.action-tag{display:inline-block;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:20px;background:#e8f6f6;color:var(--teal-dark);margin-top:5px}
+
+/* ── AI Estimation Banner ── */
+.ai-banner{background:linear-gradient(135deg,#1e3a4a,#005f73);border-radius:var(--radius-sm);padding:1.2rem 1.4rem;color:white;margin:1.2rem 0;position:relative;overflow:hidden}
+.ai-banner::before{content:'🤖';position:absolute;right:1rem;top:50%;transform:translateY(-50%);font-size:3rem;opacity:.12}
+.ai-label{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;opacity:.7;margin-bottom:.4rem}
+.ai-tendency{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:.4rem}
+.ai-guidance{font-size:.8rem;opacity:.88;line-height:1.5}
+
+/* ── Graph Section ── */
+.graph-section{margin:1.6rem 0}
+.graph-section h4{font-size:.75rem;font-weight:800;color:var(--slate);text-transform:uppercase;letter-spacing:.07em;margin-bottom:1rem}
+.graph-tabs{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.graph-tab{padding:5px 14px;border-radius:20px;border:1.5px solid var(--border);background:white;font-size:.74rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .18s}
+.graph-tab.active{background:var(--teal);border-color:var(--teal);color:white}
+.graph-panel{display:none;background:#f8fbfc;border-radius:12px;padding:1.2rem;border:1px solid var(--border)}
+.graph-panel.show{display:block}
+canvas.chart{width:100%!important;height:200px!important}
+
+/* ── Vitals Cards ── */
+.vitals-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1rem}
+.vital-card{background:white;border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+.vital-card .vc-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.vital-card .vc-val{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--slate)}
+.vital-card .vc-unit{font-size:.65rem;color:var(--muted)}
+.vital-card.ok{border-color:var(--green-border);background:var(--green-bg)}
+.vital-card.warn{border-color:var(--orange-border);background:var(--orange-bg)}
+.vital-card.danger{border-color:var(--red-border);background:var(--red-bg)}
+
+/* ── Streak ── */
+.streak-ring{width:110px;height:110px;border-radius:50%;background:conic-gradient(var(--teal) 0% var(--pct,70%),#e8f6f6 0%);display:flex;align-items:center;justify-content:center;margin:0 auto;box-shadow:0 0 0 8px rgba(10,147,150,.1)}
+.streak-inner{width:82px;height:82px;border-radius:50%;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.streak-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--teal-dark);line-height:1}
+.streak-lbl{font-size:.6rem;font-weight:700;color:var(--muted);text-transform:uppercase}
+.week-row{display:flex;gap:6px;justify-content:center;margin:1rem 0}
+.day-dot{display:flex;flex-direction:column;align-items:center;gap:4px}
+.day-circle{width:36px;height:36px;border-radius:50%;border:2px solid var(--border);background:white;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all .2s}
+.day-circle.done{background:var(--teal);border-color:var(--teal);color:white}
+.day-circle.today{border-color:var(--teal);border-width:2.5px}
+.day-label{font-size:.62rem;font-weight:700;color:var(--muted);text-transform:uppercase}
+.checkin-form{background:linear-gradient(135deg,#f0f9ff,#e8f8f5);border:1.5px solid var(--teal-light);border-radius:var(--radius-sm);padding:1.4rem;margin:1rem 0}
+.checkin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1rem}
+.checkin-field label{display:block;font-size:.7rem;font-weight:700;color:var(--slate);margin-bottom:4px;text-transform:uppercase}
+.checkin-field select,.checkin-field input{font-size:.85rem}
+
+/* ── Challenges ── */
+.challenge-card{background:white;border:1.5px solid var(--border);border-radius:14px;padding:1.2rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:all .18s}
+.challenge-card:hover{border-color:var(--teal-light);box-shadow:var(--shadow)}
+.challenge-card.active-ch{border-color:var(--teal);background:#ebfafa}
+.ch-ico{font-size:2rem;flex-shrink:0}
+.ch-info{flex:1}
+.ch-name{font-weight:700;font-size:.92rem;color:var(--slate)}
+.ch-desc{font-size:.76rem;color:var(--muted);margin-top:2px}
+.ch-days{font-size:.7rem;font-weight:700;color:var(--teal);margin-top:4px}
+.progress-bar{width:100%;height:6px;background:var(--border);border-radius:3px;margin-top:6px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--teal-light));border-radius:3px;transition:width .5s}
+
+/* ── Emergency ── */
+.emergency-card{background:linear-gradient(135deg,#ff2424,#c80000);border-radius:var(--radius);padding:3rem 2.5rem;text-align:center;color:white;animation:pulseRed 1.6s ease-in-out infinite}
+@keyframes pulseRed{0%,100%{box-shadow:0 0 0 0 rgba(220,0,0,.6)}50%{box-shadow:0 0 0 22px rgba(220,0,0,0)}}
+.emergency-ico{font-size:4rem;margin-bottom:.8rem}
+.emergency-title{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:1rem}
+.emergency-body{font-size:.95rem;line-height:1.7;opacity:.95}
+
+/* ── Disclaimer ── */
+.disclaimer-box{background:#fefce8;border:1px solid #fde047;border-radius:var(--radius-sm);padding:.9rem 1.1rem;font-size:.75rem;color:#713f12;line-height:1.55;margin:1.2rem 0}
+.consult-box{background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1.5px solid #fbbf24;border-radius:var(--radius-sm);padding:1rem 1.2rem;margin:1rem 0}
+.consult-box p{font-size:.82rem;color:#92400e;font-weight:600;line-height:1.55}
+
+/* ── Feature Strip ── */
+.feature-strip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:1.8rem;animation:riseIn .55s .25s both}
+.feature-tile{background:rgba(255,255,255,.8);border-radius:14px;padding:1.1rem;text-align:center;border:1px solid var(--border);transition:transform .2s,box-shadow .2s}
+.feature-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.feature-tile .ico{font-size:1.8rem}
+.feature-tile .ttl{font-size:.78rem;font-weight:700;color:var(--slate);margin-top:6px}
+.feature-tile .dsc{font-size:.7rem;color:var(--muted);margin-top:3px}
+
+/* ── Video Section ── */
+.video-section{margin-top:1.8rem}
+.video-section h3{font-size:.9rem;font-weight:700;color:var(--slate);margin-bottom:.9rem;text-transform:uppercase;letter-spacing:.05em}
+.video-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.video-card{border-radius:12px;overflow:hidden;border:1px solid var(--border);background:white;box-shadow:var(--shadow)}
+.video-card .video-title{font-size:.73rem;font-weight:700;color:var(--slate);padding:.6rem .8rem;border-top:1px solid var(--border);background:#f8fbfc}
+.video-card iframe{width:100%;aspect-ratio:16/9;display:block;border:none}
+
+footer{text-align:center;padding:2rem 1rem;font-size:.72rem;color:var(--muted);position:relative;z-index:1;border-top:1px solid var(--border)}
+@media(max-width:580px){.card{padding:1.5rem 1.2rem}.check-grid{grid-template-columns:1fr}.input-row,.input-row-2,.input-row-3{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr}.video-grid{grid-template-columns:1fr}.vitals-grid{grid-template-columns:1fr}.vitals-row{grid-template-columns:1fr 1fr}.checkin-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="page" data-logged-in="{{ 'true' if session.get('user_email') else 'false' }}">
+
+<nav class="topbar">
+  <a href="/" class="logo">
+    <div class="logo-mark">🩺</div>
+    <span class="logo-name">Dia<span>Risk</span> Monitor</span>
+  </a>
+  <div class="topbar-right">
+    <div class="lang-toggle">
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिं</button>
+      <button class="lang-btn" data-lang="kn" onclick="setLang('kn')">ಕನ್</button>
+    </div>
+    {% if session.get('user_email') %}
+      <a href="/streak" class="nav-link">🔥 <span data-i18n="nav_streak">My Streak</span></a>
+      <a href="/logout" class="nav-link" data-i18n="nav_logout">Logout</a>
+    {% else %}
+      <a href="/login"  class="nav-link" data-i18n="nav_login">Login</a>
+      <a href="/signup" class="nav-link btn btn-primary" style="padding:5px 14px;font-size:.74rem" data-i18n="nav_signup">Sign Up</a>
+    {% endif %}
+  </div>
+</nav>
+
+<div class="disclaimer-bar" data-i18n="disclaimer_bar">
+  ⚠️ This tool does not provide medical diagnosis or treatment and does not replace professional medical advice.
+</div>
+
+{% block content %}{% endblock %}
+
+<footer>© <span id="footerYear"></span> DiaRisk Monitor · For educational and awareness purposes only · Not a medical device</footer>
+<script>document.getElementById('footerYear').textContent=new Date().getFullYear();</script>
+
+<script>
+// ── Language bootstrap (runs before i18n.js and before DOM renders) ──────────
+// Two-track authority strategy:
+//   Logged-in users  → Flask session is authoritative (persists server-side)
+//   Guest users      → localStorage is authoritative (survives browser restarts)
+// This eliminates the race condition where fast navigation could overwrite a
+// guest's language choice with the server default before the POST resolved.
+(function(){
+  var valid = ['en','hi','kn'];
+  var serverLang = "{{ session.get('lang','') }}";
+  var isLoggedIn = {{ 'true' if session.get('user_email') else 'false' }};
+  var stored = localStorage.getItem('diarisk_lang');
+  var lang;
+
+  // ── FIX B: Data isolation — clear guest streak from localStorage whenever
+  // a logged-in user is on the page. Their streak lives in the server DB.
+  // This prevents User B (new guest/new user) from ever reading User A's
+  // guest streak out of localStorage on a shared browser.
+  if (isLoggedIn) {
+    try { localStorage.removeItem('diarisk_guest_streak'); } catch(e) {}
+  }
+
+  if (isLoggedIn && valid.includes(serverLang)) {
+    // Logged-in: server session is the single source of truth
+    lang = serverLang;
+    localStorage.setItem('diarisk_lang', lang);
+  } else if (valid.includes(stored)) {
+    // Guest: localStorage wins — do NOT let the server default overwrite it
+    lang = stored;
+    // Sync server session non-blockingly so /set-lang stays consistent
+    if (serverLang !== lang) {
+      fetch('/set-lang', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({lang: lang})
+      }).catch(function(){});
+    }
+  } else {
+    // No preference stored anywhere — fall back to 'en'
+    lang = 'en';
+    localStorage.setItem('diarisk_lang', lang);
+  }
+
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('data-lang', lang);
+})();
+</script>
+<script src="/static/js/i18n.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.check-card').forEach(card=>{
+    card.addEventListener('click',()=>{const cb=card.querySelector('input[type="checkbox"]');cb.checked=!cb.checked;card.classList.toggle('ticked',cb.checked);});
+  });
+  document.querySelectorAll('.radio-card').forEach(card=>{
+    card.addEventListener('click',()=>{const radio=card.querySelector('input[type="radio"]');const name=radio.name;document.querySelectorAll(`.radio-card input[name="${name}"]`).forEach(r=>{r.checked=false;r.closest('.radio-card').classList.remove('picked');});radio.checked=true;card.classList.add('picked');});
+  });
+  document.querySelectorAll('.check-card input:checked').forEach(cb=>cb.closest('.check-card').classList.add('ticked'));
+  document.querySelectorAll('.radio-card input:checked').forEach(r=>r.closest('.radio-card').classList.add('picked'));
+});
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

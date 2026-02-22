@@ -1,0 +1,253 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+
+{% if emergency %}
+<div style="margin-top:2rem;animation:riseIn .4s both">
+  <div class="emergency-card">
+    <div class="emergency-ico">🚨</div>
+    <div class="emergency-title">Possible Diabetic Emergency</div>
+    <div class="emergency-body">Fruity or acetone-like breath detected. This may indicate Diabetic Ketoacidosis (DKA) — a life-threatening condition. Seek immediate emergency medical care now.</div>
+  </div>
+  <div class="consult-box" style="margin-top:1.2rem">
+    <p>📞 Call 108 (India Emergency) or go to your nearest Emergency Room immediately. Do not drive yourself.</p>
+  </div>
+  <div class="disclaimer-box">
+    <strong>⚠ Medical Disclaimer:</strong> This tool does not provide medical diagnosis or treatment and does not replace professional medical advice.
+  </div>
+  <div class="btn-row spaced" style="margin-top:1.2rem">
+    <a href="/" class="btn btn-ghost">↩ Start Over</a>
+    <a href="/download-report" class="btn btn-danger">📄 Download Report</a>
+  </div>
+</div>
+
+{% else %}
+<div class="progress-strip"><div class="pip done"></div><div class="pip done"></div><div class="pip active"></div></div>
+<div class="card" style="margin-top:1rem">
+
+  <div style="text-align:center;margin-bottom:.5rem">
+    <div style="font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)">Control Assessment Complete</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--slate);margin-top:4px">Results for {{ name }}</h2>
+  </div>
+
+  {% set gc = '#16a34a' if color=='green' else ('#d97706' if color=='orange' else ('#dc2626' if color=='red' else '#7f1d1d')) %}
+
+  <!-- SCORE DISPLAY -->
+  <div class="score-display">
+    <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.8rem">Your Diabetes Control Score</div>
+    <div class="score-badge" style="border-color:{{ gc }}">
+      <div class="score-number" style="color:{{ gc }}">{{ score }}<span class="score-denom" style="color:{{ gc }}"> / 10</span></div>
+    </div>
+    <div style="font-size:.76rem;color:var(--muted);margin-top:.4rem">0 = best controlled · 10 = needs urgent attention</div>
+  </div>
+  <div class="result-cat" style="color:{{ gc }}">
+    {% if color=='green' %}✅ Well Controlled
+    {% elif color=='orange' %}⚠️ Moderately Controlled
+    {% elif color=='red' %}🔴 Poorly Controlled
+    {% else %}🚨 Critical{% endif %}
+  </div>
+
+  <!-- GRAPHICAL VISUALIZATION -->
+  <div class="graph-section" style="margin-top:1.8rem">
+    <h4>📊 Data Visualization — Your Entered Values</h4>
+    <div style="font-size:.74rem;color:var(--muted);margin-bottom:.9rem">Graphs reflect your entered data only. No predictions or diagnostic conclusions are made.</div>
+    
+    <div class="graph-tabs">
+      <button class="graph-tab active" onclick="showGraph('glucose',this)">Blood Glucose</button>
+      <button class="graph-tab" onclick="showGraph('vitals',this)">Vitals</button>
+      <button class="graph-tab" onclick="showGraph('symptoms',this)">Symptoms</button>
+    </div>
+
+    <div id="graph-glucose" class="graph-panel show">
+      <canvas id="glucoseChart" class="chart"></canvas>
+    </div>
+    <div id="graph-vitals" class="graph-panel">
+      <div id="vitalsCards"></div>
+    </div>
+    <div id="graph-symptoms" class="graph-panel">
+      <canvas id="symptomChart" class="chart"></canvas>
+    </div>
+  </div>
+
+  <!-- ASSESSMENT AREAS -->
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:1.4rem 0">
+    <div style="background:#f0f9ff;border:1px solid #94d2bd;border-radius:10px;padding:10px 14px;font-size:.8rem;font-weight:700;color:var(--slate)">🩸 Glucose Levels</div>
+    <div style="background:#f0f9ff;border:1px solid #94d2bd;border-radius:10px;padding:10px 14px;font-size:.8rem;font-weight:700;color:var(--slate)">⏳ Diabetes Duration</div>
+    <div style="background:#f0f9ff;border:1px solid #94d2bd;border-radius:10px;padding:10px 14px;font-size:.8rem;font-weight:700;color:var(--slate)">💓 Vital Indicators</div>
+    <div style="background:#f0f9ff;border:1px solid #94d2bd;border-radius:10px;padding:10px 14px;font-size:.8rem;font-weight:700;color:var(--slate)">🩺 Reported Symptoms</div>
+  </div>
+
+  <!-- DIET -->
+  <div class="info-box">
+    <h4>🥗 Diet Recommendation</h4>
+    <p>{{ diet }}</p>
+  </div>
+
+  <!-- MICRO ACTIONS -->
+  {% if micro_actions %}
+  <div class="micro-actions">
+    <h4>🎯 Personalized Micro-Actions for You</h4>
+    <div class="action-cards">
+      {% for action in micro_actions %}
+      <div class="action-card">
+        <div class="action-ico">{{ action.icon }}</div>
+        <div class="action-body">
+          <div class="action-title">{{ action.title }}</div>
+          <div class="action-desc">{{ action.desc }}</div>
+          <span class="action-tag">{{ action.tag }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- MANDATORY DOCTOR CONSULTATION FOR ALL USERS -->
+  <div style="background:linear-gradient(135deg,#fff7ed,#fef3c7);border:2px solid #f59e0b;border-radius:14px;padding:1.1rem 1.3rem;margin:1.2rem 0;display:flex;align-items:flex-start;gap:12px">
+    <div style="font-size:1.8rem;flex-shrink:0">🏥</div>
+    <div>
+      <div style="font-weight:800;font-size:.88rem;color:#92400e;margin-bottom:4px" data-i18n="consult_mandatory_title">Doctor Consultation Recommended</div>
+      <div style="font-size:.83rem;color:#78350f;line-height:1.5" data-i18n="consult_mandatory_msg">
+        Please consult a qualified doctor within 2 days for proper medical evaluation.
+      </div>
+      {% if color in ['red','critical','emergency'] %}
+      <div style="font-size:.78rem;font-weight:700;color:#dc2626;margin-top:4px" data-i18n="consult_urgent">⚠ Elevated risk detected — prioritise your appointment.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- FOOD GUIDANCE -->
+  <div style="margin:1.2rem 0">
+    <div style="font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--slate);margin-bottom:.9rem" data-i18n="food_guidance_title">🍽 Food Guidance</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:1rem">
+        <div style="font-size:.74rem;font-weight:800;color:#166534;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem" data-i18n="foods_to_eat">✅ Foods to Eat</div>
+        <ul style="list-style:none;padding:0;margin:0;font-size:.78rem;color:#14532d;line-height:1.8">
+          <li>🌾 <span data-i18n="food_whole_grains">Whole grains — millets, brown rice, oats</span></li>
+          <li>🥬 <span data-i18n="food_leafy_veg">Green leafy vegetables</span></li>
+          <li>🥦 <span data-i18n="food_nonstarchy_veg">Non-starchy vegetables</span></li>
+          <li>🫘 <span data-i18n="food_pulses">Pulses and legumes</span></li>
+          <li>🍳 <span data-i18n="food_lean_protein">Lean proteins — dal, eggs, fish</span></li>
+          <li>🍎 <span data-i18n="food_low_gi_fruits">Low-GI fruits — apple, guava, berries</span></li>
+          <li>💧 <span data-i18n="food_water">Plenty of water (8+ glasses/day)</span></li>
+        </ul>
+      </div>
+      <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:1rem">
+        <div style="font-size:.74rem;font-weight:800;color:#991b1b;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.7rem" data-i18n="foods_to_avoid">❌ Foods to Avoid</div>
+        <ul style="list-style:none;padding:0;margin:0;font-size:.78rem;color:#7f1d1d;line-height:1.8">
+          <li>🍬 <span data-i18n="avoid_sugar">Refined sugar and sweets</span></li>
+          <li>🥤 <span data-i18n="avoid_ssb">Sugar-sweetened beverages</span></li>
+          <li>🍚 <span data-i18n="avoid_white_rice">White rice and refined flour (maida)</span></li>
+          <li>🥐 <span data-i18n="avoid_bakery">Bakery items and packaged snacks</span></li>
+          <li>🍟 <span data-i18n="avoid_fried">Fried and oily foods</span></li>
+          <li>🏭 <span data-i18n="avoid_processed">Processed foods</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEOS -->
+  <div class="video-section">
+    <h3>🎥 <span data-i18n="educational_videos">Educational Videos</span></h3>
+    <div class="video-grid">
+      <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/wZAjVQWbMlE" title="Understanding Diabetes" allowfullscreen loading="lazy"></iframe>
+        <div class="video-title" data-i18n="video_understanding_diabetes">Understanding Diabetes – Awareness</div>
+      </div>
+      <div class="video-card">
+        <iframe src="https://www.youtube.com/embed/pqbqLcQDtSg" title="Lifestyle for Diabetics" allowfullscreen loading="lazy"></iframe>
+        <div class="video-title" data-i18n="video_lifestyle">Lifestyle Changes for Better Control</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer-box">
+    <strong>⚠ <span data-i18n="medical_disclaimer_title">Medical Disclaimer:</span></strong>
+    <span data-i18n="medical_disclaimer_text">This tool does not provide medical diagnosis or treatment. Results are for educational awareness only. Always consult a qualified healthcare professional.</span>
+  </div>
+
+  <div class="btn-row spaced">
+    <a href="/" class="btn btn-ghost" data-i18n="start_over">↩ Start Over</a>
+    <div style="display:flex;gap:8px">
+      {% if is_logged_in %}
+      <a href="/streak" class="btn btn-amber" data-i18n="maintain_streak">🔥 Maintain Streak</a>
+      {% else %}
+      <a href="/streak" class="btn btn-amber" data-i18n="maintain_streak" title="Sign up to keep your streak permanently!">🔥 Maintain Streak 👤</a>
+      {% endif %}
+      <a href="/download-report" class="btn btn-primary" data-i18n="download_report">📄 Download Report</a>
+    </div>
+  </div>
+</div>
+{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+{% if not emergency %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+const GD = {{ graph_data|safe }};
+
+function showGraph(name, btn) {
+  document.querySelectorAll('.graph-panel').forEach(p=>p.classList.remove('show'));
+  document.querySelectorAll('.graph-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('graph-'+name).classList.add('show');
+  if(btn) btn.classList.add('active');
+  if(name==='vitals') renderVitals();
+}
+
+// Glucose Chart
+const gLabels=[], gData=[], gColors=[];
+if(GD.fbs){gLabels.push('Fasting (FBS)');gData.push(GD.fbs);gColors.push(GD.fbs>=130?'#e63946':GD.fbs>=100?'#ee9b00':'#0a9396');}
+if(GD.ppbs){gLabels.push('Post-Meal (PPBS)');gData.push(GD.ppbs);gColors.push(GD.ppbs>=180?'#e63946':GD.ppbs>=140?'#ee9b00':'#0a9396');}
+if(GD.rbs){gLabels.push('Random (RBS)');gData.push(GD.rbs);gColors.push(GD.rbs>=200?'#e63946':GD.rbs>=140?'#ee9b00':'#0a9396');}
+
+if(gLabels.length>0){
+  new Chart(document.getElementById('glucoseChart'),{
+    type:'bar',
+    data:{labels:gLabels,datasets:[{label:'mg/dL',data:gData,backgroundColor:gColors.map(c=>c+'cc'),borderColor:gColors,borderWidth:2,borderRadius:8}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>`${ctx.parsed.y} mg/dL`}}},scales:{y:{beginAtZero:false,min:Math.max(0,Math.min(...gData)-30),grid:{color:'rgba(0,0,0,.05)'},ticks:{font:{size:11}}},x:{grid:{display:false},ticks:{font:{size:11}}}}}
+  });
+} else {
+  document.getElementById('glucoseChart').parentElement.innerHTML='<p style="text-align:center;color:var(--muted);font-size:.8rem;padding:2rem">No glucose values entered.</p>';
+}
+
+// Symptom Chart
+const symLabels={'frequent_urination':'Frequent Urination','excessive_thirst':'Excessive Thirst','fatigue':'Fatigue','blurred_vision':'Blurred Vision','slow_healing':'Slow Healing','tingling':'Tingling/Numbness','frequent_infections':'Frequent Infections'};
+const syms=GD.symptoms||[];
+const allSyms=Object.keys(symLabels);
+new Chart(document.getElementById('symptomChart'),{
+  type:'bar',
+  data:{labels:allSyms.map(k=>symLabels[k]),datasets:[{label:'Present',data:allSyms.map(k=>syms.includes(k)?1:0),backgroundColor:allSyms.map(k=>syms.includes(k)?'#e6394699':'#94d2bd55'),borderColor:allSyms.map(k=>syms.includes(k)?'#e63946':'#94d2bd'),borderWidth:2,borderRadius:6}]},
+  options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{max:1,ticks:{callback:v=>v===1?'Yes':'No',font:{size:10}},grid:{display:false}},y:{ticks:{font:{size:10}}}}}
+});
+
+function renderVitals(){
+  const vDiv=document.getElementById('vitalsCards');
+  if(vDiv.innerHTML!=='')return;
+  const items=[
+    {label:'BMI',val:GD.bmi,unit:'kg/m²',ok:[18.5,24.9],warn:[25,29.9]},
+    {label:'BP Systolic',val:GD.bp_sys,unit:'mmHg',ok:[90,119],warn:[120,139]},
+    {label:'BP Diastolic',val:GD.bp_dia,unit:'mmHg',ok:[60,79],warn:[80,89]},
+    {label:'Heart Rate',val:GD.hr,unit:'bpm',ok:[60,100],warn:[]},
+    {label:'HbA1c',val:GD.hba1c,unit:'%',ok:[4,5.6],warn:[5.7,6.4]},
+    {label:'Diabetes',val:GD.duration_yrs,unit:'years',ok:null,warn:null}
+  ].filter(i=>i.val!==null&&i.val!==undefined&&i.val!==0);
+  let html='<div class="vitals-row">';
+  items.forEach(item=>{
+    let cls='';
+    if(item.ok&&item.val){
+      const v=parseFloat(item.val);
+      if(!isNaN(v)){
+        if(v>=item.ok[0]&&v<=item.ok[1])cls='ok';
+        else if(item.warn.length&&v>=item.warn[0]&&v<=item.warn[1])cls='warn';
+        else cls='danger';
+      }
+    }
+    html+=`<div class="vital-card ${cls}"><div class="vc-label">${item.label}</div><div class="vc-val">${item.val}</div><div class="vc-unit">${item.unit}</div></div>`;
+  });
+  html+='</div><p style="font-size:.7rem;color:var(--muted);text-align:center">Color coding: <span style="color:#16a34a">●</span> Normal &nbsp; <span style="color:#d97706">●</span> Borderline &nbsp; <span style="color:#dc2626">●</span> Elevated</p>';
+  vDiv.innerHTML=html;
+}
+</script>
+{% endif %}
+{% endblock %}

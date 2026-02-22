@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+  <div class="progress-strip"><div class="pip active"></div><div class="pip"></div><div class="pip"></div></div>
+  <div class="card" style="margin-top:1rem;">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title" data-t-key="glucose_history">Glucose Readings & History</div>
+        <div class="step-sub" data-t-key="glucose_sub">Enter values from your most recent lab reports or prescription</div>
+      </div>
+    </div>
+
+    <form action="/control-step-1" method="POST">
+
+      <div class="form-group">
+        <label class="field-label" data-t-key="glucose_label">🩸 Blood Glucose Levels (mg/dL)</label>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; margin-bottom:4px;">
+          <div>
+            <div style="font-size:.72rem; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:5px;" data-t-key="fbs_label">Fasting (FBS)</div>
+            <input type="number" name="fbs" data-t-placeholder="fbs_ph" placeholder="e.g. 145" min="0" max="600" step="1">
+          </div>
+          <div>
+            <div style="font-size:.72rem; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:5px;" data-t-key="ppbs_label">Post-Meal (PPBS)</div>
+            <input type="number" name="ppbs" data-t-placeholder="ppbs_ph" placeholder="e.g. 210" min="0" max="600" step="1">
+          </div>
+          <div>
+            <div style="font-size:.72rem; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:5px;" data-t-key="rbs_label">Random (RBS)</div>
+            <input type="number" name="rbs" data-t-placeholder="rbs_ph" placeholder="e.g. 198" min="0" max="600" step="1">
+          </div>
+        </div>
+        <div style="font-size:.74rem; color:var(--muted); margin-top:6px;" data-t-key="glucose_hint">Leave blank if you don't have a particular reading.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" data-t-key="freq_label">📅 How often does the patient test their blood glucose?</label>
+        <div class="radio-stack">
+          <label class="radio-card">
+            <input type="radio" name="testing_freq" value="regular" required>
+            <div class="radio-dot"></div>
+            <div>
+              <div class="radio-label" style="font-weight:600;" data-t-key="freq_regular">Regular</div>
+              <div class="radio-sub" data-t-key="freq_regular_sub">Tests as recommended by doctor</div>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="testing_freq" value="irregular">
+            <div class="radio-dot"></div>
+            <div>
+              <div class="radio-label" style="font-weight:600;" data-t-key="freq_irregular">Irregular</div>
+              <div class="radio-sub" data-t-key="freq_irregular_sub">Sometimes misses testing</div>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="testing_freq" value="rare_never">
+            <div class="radio-dot"></div>
+            <div>
+              <div class="radio-label" style="font-weight:600;" data-t-key="freq_rare">Rare / Never</div>
+              <div class="radio-sub" data-t-key="freq_rare_sub">Rarely or never monitors glucose</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="form-group">
+        <label class="field-label" data-t-key="duration_label">⏳ How long has the patient had diabetes?</label>
+        <div class="radio-stack">
+          <label class="radio-card"><input type="radio" name="duration" value="lt1" required><div class="radio-dot"></div><div class="radio-label" data-t-key="dur_lt1">Less than 1 year</div></label>
+          <label class="radio-card"><input type="radio" name="duration" value="1to2"><div class="radio-dot"></div><div class="radio-label" data-t-key="dur_1to2">1 – 2 years</div></label>
+          <label class="radio-card"><input type="radio" name="duration" value="3to4"><div class="radio-dot"></div><div class="radio-label" data-t-key="dur_3to4">3 – 4 years</div></label>
+          <label class="radio-card"><input type="radio" name="duration" value="5"><div class="radio-dot"></div><div class="radio-label" data-t-key="dur_5">5 years</div></label>
+          <label class="radio-card"><input type="radio" name="duration" value="gt5"><div class="radio-dot"></div><div class="radio-label" data-t-key="dur_gt5">More than 5 years</div></label>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="form-group">
+        <label class="field-label" data-t-key="emergency_label">🚨 Emergency Screening</label>
+        <div style="background:#fef2f2; border:1.5px solid #fca5a5; border-radius:var(--radius-sm); padding:1rem 1.2rem;">
+          <div style="font-size:.83rem; color:#991b1b; font-weight:700; margin-bottom:10px;" data-t-key="emergency_q">
+            Does the patient have fruity or acetone-like breath right now?
+          </div>
+          <div class="radio-stack">
+            <label class="radio-card" style="border-color:#fca5a5;">
+              <input type="radio" name="fruity_breath" value="no" required>
+              <div class="radio-dot"></div>
+              <div class="radio-label" data-t-key="emergency_no">No</div>
+            </label>
+            <label class="radio-card" style="border-color:#fca5a5;">
+              <input type="radio" name="fruity_breath" value="yes">
+              <div class="radio-dot"></div>
+              <div class="radio-label" style="color:#991b1b; font-weight:700;" data-t-key="emergency_yes">⚠️ Yes — fruity / acetone breath present</div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row spaced">
+        <a href="/" class="btn btn-ghost" data-t-key="back">← Back</a>
+        <button type="submit" class="btn btn-primary" data-t-key="next_vitals">Next: Vitals & Symptoms →</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+<div class="card" style="max-width:480px;margin:2rem auto">
+
+  <div style="text-align:center;margin-bottom:1.8rem">
+    <div style="font-size:2.5rem;margin-bottom:.5rem">🔐</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--slate)" data-i18n="login_title">Welcome Back</h2>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:.4rem" data-i18n="login_optional">Login is optional — you can use the app without an account.</p>
+  </div>
+
+  {% if error %}
+  <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1.2rem;font-size:.84rem;color:#b91c1c;font-weight:600">
+    ⚠️ {{ error }}
+  </div>
+  {% endif %}
+
+  <form method="POST" action="/login">
+    <div class="form-group">
+      <label class="field-label" data-i18n="email">Email</label>
+      <input type="email" name="email" placeholder="you@email.com" required autocomplete="email">
+    </div>
+    <div class="form-group">
+      <label class="field-label" data-i18n="password">Password</label>
+      <input type="password" name="password" placeholder="••••••••" required autocomplete="current-password">
+    </div>
+    <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:13px;font-size:.95rem;margin-top:.5rem" data-i18n="login_btn">Login</button>
+    <!-- Carry guest language preference across the auth boundary -->
+    <input type="hidden" name="lang" id="langCarry">
+  </form>
+  <script>
+    document.getElementById('langCarry').value = localStorage.getItem('diarisk_lang') || 'en';
+  </script>
+
+  <div style="text-align:center;margin-top:1.4rem;font-size:.82rem;color:var(--muted)">
+    <span data-i18n="no_account">Don't have an account?</span>
+    <a href="/signup" style="color:var(--teal);font-weight:700;margin-left:4px" data-i18n="nav_signup">Sign Up</a>
+  </div>
+
+  <div style="text-align:center;margin-top:1rem">
+    <a href="/" style="font-size:.78rem;color:var(--muted)" data-i18n="home">↩ Home</a>
+  </div>
+
+</div>
+</div>
+{% endblock %}

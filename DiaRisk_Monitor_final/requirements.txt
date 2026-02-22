@@ -1,0 +1,4 @@
+Flask>=3.0.0
+
+# Optional: swap to pymongo for MongoDB backend
+# pymongo>=4.0

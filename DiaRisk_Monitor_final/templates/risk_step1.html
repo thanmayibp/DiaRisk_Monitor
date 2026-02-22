@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+<div class="progress-strip"><div class="pip active"></div><div class="pip"></div><div class="pip"></div></div>
+<div class="card" style="margin-top:1rem">
+  <div class="step-head">
+    <div class="step-num">1</div>
+    <div>
+      <div class="step-title" data-i18n="step1_title">Risk Factors</div>
+      <div class="step-sub" data-i18n="step1_sub">Select all that apply · We'll also gather some lifestyle details</div>
+    </div>
+  </div>
+
+  <form action="/risk-step-1" method="POST">
+
+    <div class="form-group">
+      <label class="field-label" data-i18n="select_risk_factors">Select All Risk Factors That Apply</label>
+      <div class="check-grid">
+        <label class="check-card"><input type="checkbox" name="factors" value="family_history"><div class="tick-box"></div><span class="check-text" data-i18n="rf_family">👨‍👩‍👧 Family history of diabetes</span></label>
+        <label class="check-card"><input type="checkbox" name="factors" value="overweight"><div class="tick-box"></div><span class="check-text" data-i18n="rf_overweight">⚖️ Overweight or Obese (BMI ≥ 25)</span></label>
+        <label class="check-card"><input type="checkbox" name="factors" value="sedentary"><div class="tick-box"></div><span class="check-text" data-i18n="rf_sedentary">🛋️ Sedentary / low physical activity</span></label>
+        <label class="check-card"><input type="checkbox" name="factors" value="high_bp_chol"><div class="tick-box"></div><span class="check-text" data-i18n="rf_bp_chol">💊 High blood pressure or cholesterol</span></label>
+        <label class="check-card"><input type="checkbox" name="factors" value="acanthosis"><div class="tick-box"></div><span class="check-text" data-i18n="rf_acanthosis">🔵 Dark skin patches (Acanthosis Nigricans)</span></label>
+      </div>
+    </div>
+
+    {% if session and session.get('age', 0) > 45 %}
+    <div class="info-box">
+      <h4 data-i18n="autodetect_label">ℹ️ Auto-detected</h4>
+      <p data-i18n="autodetect_msg">Age factor (over 45 years) will be automatically applied based on your entered age.</p>
+    </div>
+    {% endif %}
+
+    <hr class="divider">
+
+    <div style="background:linear-gradient(135deg,#1e3a4a11,#0a939611);border-radius:12px;padding:1.2rem;margin-bottom:1.2rem;border:1px solid #94d2bd66">
+      <div style="font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--teal-dark);margin-bottom:1rem" data-i18n="ai_lifestyle_title">🤖 Lifestyle Details — for AI Early Risk Estimation</div>
+      <div style="font-size:.78rem;color:var(--muted);margin-bottom:1rem" data-i18n="ai_lifestyle_note">These are used for an awareness-only AI estimate before lab tests. Not diagnostic.</div>
+
+      <div class="form-group">
+        <label class="field-label" data-i18n="family_hist_label">Family History of Diabetes?</label>
+        <div class="radio-stack">
+          <label class="radio-card"><input type="radio" name="family_history" value="no"><div class="radio-dot"></div><div class="radio-label" data-i18n="fh_no">No family history</div></label>
+          <label class="radio-card"><input type="radio" name="family_history" value="grandparent"><div class="radio-dot"></div><div class="radio-label" data-i18n="fh_grandparent">Grandparent only</div></label>
+          <label class="radio-card"><input type="radio" name="family_history" value="yes"><div class="radio-dot"></div><div class="radio-label" data-i18n="fh_parent">Parent or sibling with diabetes</div></label>
+        </div>
+      </div>
+
+      <div class="input-row-2">
+        <div class="form-group">
+          <label class="field-label" data-i18n="sleep_label">Average Sleep (hours/night)</label>
+          <input type="number" name="sleep_hrs" placeholder="e.g. 7" min="2" max="14" step="0.5" value="7">
+        </div>
+        <div class="form-group">
+          <label class="field-label" data-i18n="activity_label">Daily Activity (minutes)</label>
+          <input type="number" name="activity_mins" placeholder="e.g. 30" min="0" max="300" value="30">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" data-i18n="diet_pattern_label">Overall Diet Pattern</label>
+        <div class="radio-stack">
+          <label class="radio-card"><input type="radio" name="diet_pattern" value="good"><div class="radio-dot"></div><div><div class="radio-label" data-i18n="diet_good">Good — mostly whole foods, limited sugar</div></div></label>
+          <label class="radio-card"><input type="radio" name="diet_pattern" value="moderate" checked><div class="radio-dot"></div><div><div class="radio-label" data-i18n="diet_moderate">Moderate — some processed foods occasionally</div></div></label>
+          <label class="radio-card"><input type="radio" name="diet_pattern" value="poor"><div class="radio-dot"></div><div><div class="radio-label" data-i18n="diet_poor">Poor — high sugar/processed foods regularly</div></div></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="submit" class="btn btn-primary" data-i18n="next_symptoms">Next: Symptoms →</button>
+    </div>
+  </form>
+</div>
+</div>
+{% endblock %}
